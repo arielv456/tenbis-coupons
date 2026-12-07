@@ -1,0 +1,2 @@
+# Kotlin files allowed over the 300-line limit, one per line: "<path> <lines>". Empty: none are.
+# Prefer splitting a file to adding it here.

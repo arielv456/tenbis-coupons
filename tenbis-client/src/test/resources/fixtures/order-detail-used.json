@@ -1,0 +1,122 @@
+{
+  "orderId": 900000003,
+  "orderTotal": 15,
+  "couponCode": null,
+  "orderTime": "13:10",
+  "orderDate": "15/09/2026",
+  "orderStatus": "InProcess",
+  "arrivalOrderDate": "15/09/2026",
+  "arrivalOrderTime": "14:10",
+  "arrivalOrderDateTimeText": null,
+  "isFutureOrder": false,
+  "orderDiscountValue": 0,
+  "orderDiscountType": null,
+  "privateAddressOrdersCount": 100,
+  "deliveryMethod": "Delivery",
+  "restaurant": {
+    "restaurantId": 26698,
+    "restaurantName": "שופרסל - כלל ארצי",
+    "restaurantPhone": "0",
+    "fullAddress": "רחוב לדוגמה 1, תל אביב",
+    "isScoober": false,
+    "location": {
+      "longitude": 34.78,
+      "latitude": 32.08
+    },
+    "restaurantLogoUrl": "https://example.cloudfront.net/images/shops/26698.gif",
+    "businessType": "Voucher"
+  },
+  "address": {
+    "addressId": 10000001,
+    "cityName": "תל אביב",
+    "streetName": "רחוב לדוגמה",
+    "houseNumber": "1",
+    "addressCompanyId": 0,
+    "location": {
+      "longitude": 34.78,
+      "latitude": 32.08
+    },
+    "comments": "",
+    "shiftId": 0
+  },
+  "dishes": [
+    {
+      "dishId": 6552646,
+      "dishName": "שובר בשווי 15 ש\"ח באיסוף עצמי\t",
+      "dishCategory": "קטגוריה לדוגמה",
+      "dishCategoryId": 278344,
+      "dishPrice": 15,
+      "quantity": 1,
+      "ageRestricted": false,
+      "subsPrice": 0,
+      "description": "תיאור לדוגמה",
+      "remarks": "",
+      "assignedUserName": "ישראל ישראלי",
+      "subs": []
+    }
+  ],
+  "billingLines": [
+    {
+      "type": "SubTotal",
+      "amount": 15,
+      "priority": 10,
+      "caption": ""
+    },
+    {
+      "type": "TotalToCharge",
+      "amount": 15,
+      "priority": 70,
+      "caption": ""
+    }
+  ],
+  "isPoolOrder": false,
+  "isBarcodeOrder": true,
+  "shareOrderEnabled": false,
+  "barcode": {
+    "barCodeImgUrl": "https://cdn.10bis.co.il/voucher-barcode-image/Vouchers_Supersal_99990000111122223303_00000000-0000-0000-0000-000000000003.png",
+    "vendor": "SUPERSAL",
+    "barCodeNumber": "99990000111122223303",
+    "amount": "15.00",
+    "usedInBranchName": "סניף לדוגמה",
+    "dateUsed": "28/09/2026 18:42:10",
+    "used": true,
+    "validDate": "15/09/2028",
+    "voucherDateUsed": "28/09/2026"
+  },
+  "numOfLoyaltyProgramPointsEarned": 0,
+  "poolGroupId": null,
+  "remarks": null,
+  "remarksRequired": false,
+  "userDoesNotWantCutlery": false,
+  "noPackingRequired": false,
+  "notesForClient": "",
+  "deliveryFeeBeforeDiscounts": 0,
+  "promotionBanner": null,
+  "isFirstOrder": false,
+  "orderPlacementDateTime": 1789467000,
+  "orderScheduledDateTime": 1789470600,
+  "orderScheduledDelta": 0,
+  "orderCoupon": {
+    "id": 0,
+    "code": null,
+    "discountValue": 0,
+    "discountType": null,
+    "discountAssignmentType": null
+  },
+  "orderPayments": [
+    {
+      "paymentMethod": "Moneycard",
+      "cardLastDigits": "0000",
+      "paymentValue": 14,
+      "creditCardType": "",
+      "isTenbisCredit": false
+    },
+    {
+      "paymentMethod": "Creditcard",
+      "cardLastDigits": "1111",
+      "paymentValue": 1,
+      "creditCardType": "",
+      "isTenbisCredit": false
+    }
+  ]
+}

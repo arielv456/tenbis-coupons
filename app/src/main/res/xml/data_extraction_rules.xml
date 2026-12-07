@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 10bis session lives in noBackupFilesDir, which is never backed up. The rules below also
+     keep device-only state (session flags, checkout in progress) off backups and device transfers. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="datastore/device_state.preferences_pb" />
+        <exclude domain="sharedpref" path="endpoints.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="datastore/device_state.preferences_pb" />
+        <exclude domain="sharedpref" path="endpoints.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,34 @@
+# Formatting rules for ktlint (run through Spotless: ./gradlew spotlessApply) and the IDE.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+ktlint_code_style = ktlint_official
+max_line_length = 140
+# ktlint wraps to 140 where it can; detekt's MaxLineLength reports the lines it cannot.
+# Composables are named like types (HomeScreen, VoucherRow).
+ktlint_function_naming_ignore_when_annotated_with = Composable
+# Keep a signature, class header or call chain on one line while it fits in 140 characters; wrap
+# only when it does not. (ktlint_official otherwise forces one parameter per line from 2 parameters,
+# and one call per line from 4 chained calls, which makes the 15-line function limit unreachable.)
+ktlint_function_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = unset
+ktlint_class_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = unset
+ktlint_chain_method_rule_force_multiline_when_chain_operator_count_greater_or_equal_than = unset
+# Don't brace every `when` branch (with blank lines between) just because one branch is multi-line.
+ktlint_standard_when-entry-bracing = disabled
+ktlint_standard_blank-line-between-when-conditions = disabled
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+[*.{xml,json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

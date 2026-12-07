@@ -1,0 +1,19 @@
+# Secrets & personal data
+google-services.json
+*.cookies
+session*.json
+**/fixtures/raw/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+
+# Signing keys
+*.jks
+*.keystore
+keystore.properties

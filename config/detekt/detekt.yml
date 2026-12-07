@@ -1,0 +1,67 @@
+# detekt rules for this repo. Only the differences from detekt's default config live here
+# (buildUponDefaultConfig = true); the Compose rules come with their own defaults (io.nlopez compose-rules).
+# Findings that existed before detekt came in are listed in each module's detekt-baseline.xml.
+# Limits match AGENTS.md §7. The file length limit (300 lines) is the `checkFileLength` task in build.gradle.kts.
+
+complexity:
+  # A function, composables included, is at most 15 lines.
+  LongMethod:
+    active: true
+    allowedLines: 15
+  LargeClass:
+    active: true
+    allowedLines: 300
+  # At most 5 parameters, default values included. Data class properties are not counted.
+  LongParameterList:
+    active: true
+    allowedFunctionParameters: 5
+    allowedConstructorParameters: 5
+    ignoreDefaultParameters: false
+    ignoreDataClasses: true
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 15
+    ignoreSimpleWhenEntries: true
+  NestedBlockDepth:
+    active: true
+    allowedDepth: 2
+  # Compose screens are files of many small private composables; that is the intended shape.
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable']
+  # The project's own top-level constants mix styles (RLM, SIDE_PADDING); both are fine.
+  TopLevelPropertyNaming:
+    active: true
+    constantPattern: '[A-Za-z][_A-Za-z0-9]*'
+
+style:
+  MaxLineLength:
+    active: true
+    maxLineLength: 140
+    excludeCommentStatements: true
+  # Sizes in dp/sp and colours are design values, named where they repeat.
+  MagicNumber:
+    active: false
+  # Early returns keep functions flat (see AGENTS.md §7).
+  ReturnCount:
+    active: false
+  ForbiddenComment:
+    active: true
+  WildcardImport:
+    active: true
+  UnusedImport:
+    active: true
+
+coroutines:
+  GlobalCoroutineUsage:
+    active: true
+  SuspendFunSwallowedCancellation:
+    active: true
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true

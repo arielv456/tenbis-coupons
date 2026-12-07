@@ -1,0 +1,295 @@
+{
+  "Errors": [],
+  "Success": true,
+  "Data": {
+    "dateBias": 0,
+    "companyAnnouncement": "",
+    "companyReportRange": {
+      "startDateStr": "01.11.26",
+      "endDateStr": "30.11.26",
+      "compnayPayDay": 1
+    },
+    "moneycards": [
+      {
+        "isPrepaid": false,
+        "isTenbisCredit": false,
+        "tenbisCreditConversion": {
+          "isEnabled": false,
+          "availableAmount": 0,
+          "tenbisCreditSettings": null
+        },
+        "cardDeleted": false,
+        "moneycardId": 1000001,
+        "encryptedMoneycardID": "RkFLRS1NT05FWUNBUkQwMQ==",
+        "cardSuffix": "0000",
+        "limitation": {
+          "monthly": 322,
+          "daily": 14,
+          "weekly": 0,
+          "hideMonthlyLimit": false,
+          "hideDailyLimit": false,
+          "showWeeklyLimit": false
+        },
+        "usage": {
+          "monthly": 42,
+          "daily": 0,
+          "weekly": 0,
+          "hideMonthlyLimit": false,
+          "hideDailyLimit": false,
+          "showWeeklyLimit": false
+        },
+        "balance": {
+          "monthly": 280,
+          "daily": 14,
+          "weekly": 0,
+          "hideMonthlyLimit": false,
+          "hideDailyLimit": false,
+          "showWeeklyLimit": false
+        },
+        "usageBruto": {
+          "monthly": 0,
+          "daily": 0,
+          "weekly": 0,
+          "hideMonthlyLimit": false,
+          "hideDailyLimit": false,
+          "showWeeklyLimit": false
+        },
+        "usageNet": {
+          "monthly": 0,
+          "daily": 0,
+          "weekly": 0,
+          "hideMonthlyLimit": false,
+          "hideDailyLimit": false,
+          "showWeeklyLimit": false
+        },
+        "businessMeetingGuestTotal": 0,
+        "personalGuestTotal": 0
+      }
+    ],
+    "debitTransfers": {
+      "debitTransfersFromUser": [],
+      "debitTransfersToUser": []
+    },
+    "reportSetting": {
+      "showTransferDebit": true,
+      "showPaymentRemarks": false,
+      "hideMonthlyBalanceInUserReport": false,
+      "hideDailyBalanceInUserReport": false,
+      "hideMoneycardLimitsAndBalance": false,
+      "isIntelReport": false,
+      "showEmployerEmployeePart": false,
+      "isKLAReport": false,
+      "showAutoRefundRemarks": false,
+      "isGroupByDay": false
+    },
+    "orderList": [
+      {
+        "orderId": 900000001,
+        "employeePart": 0,
+        "employerPart": 0,
+        "orderType": "websiteorder",
+        "orderDate": "/Date(1793530800000)/",
+        "orderDateStr": "01.11.26",
+        "orderTimeStr": "13:00",
+        "total": 15,
+        "restaurantId": 26698,
+        "restaurantName": "שופרסל - כלל ארצי",
+        "restaurantReviewsDisabled": true,
+        "reviewTransactionId": "RkFLRS1SRVZJRVctMDAwMQ==",
+        "existTransferRequest": false,
+        "inoviceUrls": [
+          "https://backoffice.telepay.co.il/PrintDoc.axd?x=FAKE-INVOICE-1"
+        ],
+        "payments": [
+          {
+            "paymentId": 1000001,
+            "transactionId": 800000001,
+            "cardSuffix": "0000",
+            "paymentMethod": "Moneycard",
+            "total": 14,
+            "paymentRemarks": "",
+            "prepaidBalance": 0,
+            "autoRefundRemarks": ""
+          },
+          {
+            "paymentId": 2000001,
+            "transactionId": 800000001,
+            "cardSuffix": "1111",
+            "paymentMethod": "Creditcard",
+            "total": 1,
+            "paymentRemarks": "",
+            "prepaidBalance": 0,
+            "autoRefundRemarks": ""
+          }
+        ],
+        "review": {
+          "reviewDate": "/Date(1793530800000)/",
+          "reviewDateString": "01.11.26",
+          "userId": 0,
+          "shortUserName": null,
+          "reviewId": 0,
+          "reviewText": "",
+          "reviewRank": 0
+        },
+        "transferDebit": null,
+        "products": [],
+        "isDebitTransfer": false,
+        "isBarCodeOrder": true,
+        "orderStatus": 2,
+        "transactionBrutoSum": 0,
+        "transactionNetSum": 0,
+        "guestType": "None",
+        "dailySum": 0,
+        "discount": "0.00"
+      },
+      {
+        "orderId": 900000002,
+        "employeePart": 0,
+        "employerPart": 0,
+        "orderType": "websiteorder",
+        "orderDate": "/Date(1793619000000)/",
+        "orderDateStr": "02.11.26",
+        "orderTimeStr": "13:30",
+        "total": 15,
+        "restaurantId": 26698,
+        "restaurantName": "שופרסל - כלל ארצי",
+        "restaurantReviewsDisabled": true,
+        "reviewTransactionId": "RkFLRS1SRVZJRVctMDAwMg==",
+        "existTransferRequest": false,
+        "inoviceUrls": [
+          "https://backoffice.telepay.co.il/PrintDoc.axd?x=FAKE-INVOICE-2"
+        ],
+        "payments": [
+          {
+            "paymentId": 1000001,
+            "transactionId": 800000002,
+            "cardSuffix": "0000",
+            "paymentMethod": "Moneycard",
+            "total": 14,
+            "paymentRemarks": "",
+            "prepaidBalance": 0,
+            "autoRefundRemarks": ""
+          },
+          {
+            "paymentId": 2000001,
+            "transactionId": 800000002,
+            "cardSuffix": "1111",
+            "paymentMethod": "Creditcard",
+            "total": 1,
+            "paymentRemarks": "",
+            "prepaidBalance": 0,
+            "autoRefundRemarks": ""
+          }
+        ],
+        "review": {
+          "reviewDate": "/Date(1793619000000)/",
+          "reviewDateString": "02.11.26",
+          "userId": 0,
+          "shortUserName": null,
+          "reviewId": 0,
+          "reviewText": "",
+          "reviewRank": 0
+        },
+        "transferDebit": null,
+        "products": [],
+        "isDebitTransfer": false,
+        "isBarCodeOrder": true,
+        "orderStatus": 2,
+        "transactionBrutoSum": 0,
+        "transactionNetSum": 0,
+        "guestType": "None",
+        "dailySum": 0,
+        "discount": "0.00"
+      },
+      {
+        "orderId": 900000010,
+        "employeePart": 0,
+        "employerPart": 0,
+        "orderType": "terminal",
+        "orderDate": "/Date(1793702400000)/",
+        "orderDateStr": "03.11.26",
+        "orderTimeStr": "12:40",
+        "total": 39.5,
+        "restaurantId": 11111,
+        "restaurantName": "מסעדה לדוגמה",
+        "restaurantReviewsDisabled": true,
+        "reviewTransactionId": "RkFLRS1SRVZJRVctMDAxMA==",
+        "existTransferRequest": false,
+        "inoviceUrls": [
+          "https://backoffice.telepay.co.il/PrintDoc.axd?x=FAKE-INVOICE-10"
+        ],
+        "payments": [
+          {
+            "paymentId": 1000001,
+            "transactionId": 800000010,
+            "cardSuffix": "0000",
+            "paymentMethod": "Moneycard",
+            "total": 14,
+            "paymentRemarks": "",
+            "prepaidBalance": 0,
+            "autoRefundRemarks": ""
+          },
+          {
+            "paymentId": 2000001,
+            "transactionId": 800000010,
+            "cardSuffix": "1111",
+            "paymentMethod": "Creditcard",
+            "total": 25.5,
+            "paymentRemarks": "",
+            "prepaidBalance": 0,
+            "autoRefundRemarks": ""
+          }
+        ],
+        "review": {
+          "reviewDate": "/Date(1793702400000)/",
+          "reviewDateString": "03.11.26",
+          "userId": 0,
+          "shortUserName": null,
+          "reviewId": 0,
+          "reviewText": "",
+          "reviewRank": 0
+        },
+        "transferDebit": null,
+        "products": [],
+        "isDebitTransfer": false,
+        "isBarCodeOrder": false,
+        "orderStatus": -1,
+        "transactionBrutoSum": 0,
+        "transactionNetSum": 0,
+        "guestType": "None",
+        "dailySum": 0,
+        "discount": "0.00"
+      }
+    ],
+    "totals": {
+      "total": 69.5,
+      "payments": [
+        {
+          "paymentId": 1000001,
+          "transactionId": 0,
+          "cardSuffix": "0000",
+          "paymentMethod": "Moneycard",
+          "total": 42,
+          "paymentRemarks": null,
+          "prepaidBalance": 0,
+          "autoRefundRemarks": null
+        },
+        {
+          "paymentId": 2000001,
+          "transactionId": 0,
+          "cardSuffix": "1111",
+          "paymentMethod": "Creditcard",
+          "total": 27.5,
+          "paymentRemarks": null,
+          "prepaidBalance": 0,
+          "autoRefundRemarks": null
+        }
+      ],
+      "employeePartSum": 0,
+      "employerPartSum": 0
+    },
+    "userActiveOrders": [],
+    "userCreated": "/Date(1577872800000)/"
+  },
+  "ShoppingCartGuid": "00000000-0000-0000-0000-000000000000"
+}

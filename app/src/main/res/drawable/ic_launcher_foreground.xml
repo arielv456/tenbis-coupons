@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A yellow price tag: barcode bars, then the dashed tear line before the stub. Inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#111110" android:pathData="M31,38h5v32h-5zM39,38h2.5v32H39zM45,38h7v32h-7zM55,38h2.5v32H55zM61,38h5v32h-5z" />
+    <path android:fillColor="#111110" android:pathData="M75,34h3v5h-3zM75,43h3v5h-3zM75,52h3v5h-3zM75,61h3v5h-3zM75,70h3v5h-3z" />
+</vector>

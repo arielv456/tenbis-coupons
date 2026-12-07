@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget's ticket stub: the dashed tear line (on the side facing the amount) and a barcode mark. Decorative. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="80dp"
+    android:viewportWidth="40"
+    android:viewportHeight="80"
+    android:autoMirrored="true">
+    <path
+        android:fillColor="#FF111110"
+        android:pathData="M0,6h2v4h-2z M0,13h2v4h-2z M0,20h2v4h-2z M0,27h2v4h-2z M0,34h2v4h-2z M0,41h2v4h-2z M0,48h2v4h-2z M0,55h2v4h-2z M0,62h2v4h-2z M0,69h2v4h-2z" />
+    <path
+        android:fillColor="#FF111110"
+        android:pathData="M12,26h2v28h-2z M16,26h1.5v28h-1.5z M19,26h2.5v28h-2.5z M24,26h1.5v28h-1.5z M27,26h2v28h-2z M31,26h1.5v28h-1.5z" />
+</vector>

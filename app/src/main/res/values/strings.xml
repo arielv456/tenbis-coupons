@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">השוברים שלי</string>
+    <string name="widget_label">לקופה</string>
+    <string name="widget_description">הסכום הזמין וקיצור לקופה</string>
+    <string name="shortcut_checkout_short">לקופה</string>
+    <string name="shortcut_checkout_long">לקופה: להציג ברקוד</string>
+
+    <!-- Shared wording (ui/components/Formatting.kt) -->
+    <plurals name="vouchers">
+        <item quantity="one">שובר אחד</item>
+        <item quantity="two">%d שוברים</item>
+        <item quantity="many">%d שוברים</item>
+        <item quantity="other">%d שוברים</item>
+    </plurals>
+    <string name="expiry_unknown">תוקף לא ידוע</string>
+    <string name="expiry_expired">פג תוקף</string>
+    <string name="expiry_today">פג היום</string>
+    <string name="expiry_today_plural">פגים היום</string>
+    <string name="expiry_tomorrow">פג מחר</string>
+    <string name="expiry_tomorrow_plural">פגים מחר</string>
+    <string name="expiry_in_days">פג בעוד %d ימים</string>
+    <string name="expiry_in_days_plural">פגים בעוד %d ימים</string>
+    <string name="expiry_valid_until">בתוקף עד %s</string>
+    <string name="ago_now">עכשיו</string>
+    <string name="ago_minute">לפני דקה</string>
+    <string name="ago_two_minutes">לפני שתי דקות</string>
+    <string name="ago_minutes">לפני %d דקות</string>
+    <string name="ago_hour">לפני שעה</string>
+    <string name="ago_two_hours">לפני שעתיים</string>
+    <string name="ago_hours">לפני %d שעות</string>
+    <string name="ago_yesterday">אתמול</string>
+    <string name="ago_on_date">ב-%s</string>
+
+    <!-- Home (ui/home) -->
+    <string name="sync_running">מסנכרן…</string>
+    <string name="sync_never">עוד לא סונכרן</string>
+    <string name="sync_done_ago">סונכרן %s</string>
+    <string name="group_title">%1$s %2$s</string>
+    <string name="single_bought_and_expiry">נקנה ב-%1$s, %2$s</string>
+    <string name="section_bought_unknown">תאריך קנייה לא ידוע</string>
+    <string name="section_bought_in">נקנו ב%s</string>
+    <string name="section_summary">%1$s, %2$s</string>
+    <string name="tag_next">ראשון בקופה</string>
+    <string name="tag_new">חדש</string>
+    <string name="tag_forgotten">ישן, כדאי לבדוק</string>
+    <string name="group_closest">הקרוב %s</string>
+    <string name="group_closest_on">הקרוב פג ב-%s</string>
+    <plurals name="available_in">
+        <item quantity="one">זמין בשובר אחד</item>
+        <item quantity="two">זמינים ב-%d שוברים</item>
+        <item quantity="many">זמינים ב-%d שוברים</item>
+        <item quantity="other">זמינים ב-%d שוברים</item>
+    </plurals>
+    <plurals name="to_review">
+        <item quantity="one">שובר אחד לבדיקה</item>
+        <item quantity="two">%d שוברים לבדיקה</item>
+        <item quantity="many">%d שוברים לבדיקה</item>
+        <item quantity="other">%d שוברים לבדיקה</item>
+    </plurals>
+
+    <!-- Home screen (ui/home/HomeScreen.kt) -->
+    <string name="home_pending">עוד %s ממומשים וממתינים לאישור תן ביס</string>
+    <string name="home_reminder_missed_title">התזכורת לא רצה היום</string>
+    <string name="home_reminder_missed_body">כנראה חיסכון הסוללה עצר אותה. לחיצה פותחת את הגדרת הסוללה.</string>
+    <string name="home_empty_title">אין שוברים פעילים</string>
+    <string name="home_empty_body_logged_out">אחרי שתתחבר, נבדוק אם נשאר תקציב היום לקנות שובר.</string>
+    <string name="home_empty_body">שובר שתקנה בתן ביס יופיע כאן אחרי הסנכרון הבא.</string>
+    <string name="home_section_expiring">להשתמש קודם</string>
+    <string name="home_section_all">כל השוברים הפעילים</string>
+    <string name="home_manual_add">הוספה ידנית</string>
+    <string name="home_open_checkout">פתח את הקופה</string>
+    <string name="home_checkout">לקופה</string>
+    <string name="home_session_title">החיבור לתן ביס פג</string>
+    <string name="home_session_body">השוברים השמורים זמינים לקופה. סנכרון וקנייה חוזרים אחרי התחברות.</string>
+    <string name="home_reconnect">להתחבר מחדש</string>
+    <string name="home_sync_broken_since">הסנכרון לא עובד מאז %s</string>
+    <string name="home_sync_broken">הסנכרון לא עובד</string>
+    <string name="home_sync_broken_body">השוברים השמורים והקופה ממשיכים לעבוד. קנייה ותזכורת יתרה מושבתות עד שהסנכרון יחזור.</string>
+    <string name="home_retrying">מנסה…</string>
+    <string name="home_retry">לנסות שוב</string>
+    <string name="home_offline">בלי רשת — השוברים שמורים בטלפון</string>
+    <string name="home_checkout_with_these">לקופה עם השוברים האלה</string>
+    <string name="home_first_sync_title">סנכרון ראשון</string>
+    <string name="home_first_sync_body">מביאים את השוברים שלך מתן ביס. זה לוקח כדקה.</string>
+    <string name="home_not_synced_title">עוד לא סונכרנו שוברים</string>
+    <string name="home_not_synced_logged_out">אחרי שתתחבר לתן ביס, השוברים שלך יופיעו כאן.</string>
+    <string name="home_not_synced_body">הסנכרון הראשון מביא את השוברים של חצי השנה האחרונה.</string>
+    <string name="home_sync_now">לסנכרן עכשיו</string>
+
+    <!-- Widget (widget/CheckoutWidget.kt) -->
+    <string name="widget_spoken_checkout">%1$s זמינים ב-%2$s. פתיחת הקופה.</string>
+    <string name="widget_login_needed">נדרשת התחברות לתן ביס.</string>
+    <string name="widget_spoken_empty">אין שוברים פעילים. פתיחת האפליקציה.</string>
+    <string name="widget_open_app">פתיחת האפליקציה.</string>
+    <string name="widget_session_strip">החיבור פג, להתחבר</string>
+    <string name="widget_empty_title">אין שוברים</string>
+    <string name="widget_empty_caption">לפתוח את האפליקציה</string>
+    <string name="widget_login_title">נדרשת התחברות</string>
+    <string name="widget_login_caption">השוברים השמורים עובדים</string>
+
+    <!-- Settings (ui/settings/SettingsScreen.kt) -->
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_section_connection">חיבור לתן ביס</string>
+    <string name="settings_section_reminders">תזכורות</string>
+    <string name="settings_notifications_blocked_warning">ההתראות חסומות בטלפון, ולכן התזכורות לא יופיעו. אפשר לאשר אותן למטה, תחת \"טלפון\".</string>
+    <string name="settings_quiet_note">בשעות השקט ובימים בלי תקציב אין התראות, חוץ מתוצאה של קנייה שאישרת.</string>
+    <string name="settings_section_purchase">קנייה</string>
+    <string name="settings_section_phone">טלפון</string>
+    <string name="settings_section_vouchers">שוברים</string>
+    <string name="settings_manual_add">הוספת שובר ידנית</string>
+    <string name="settings_manual_add_hint">שובר שלא הגיע מתן ביס, או שהסנכרון לא מצא</string>
+    <string name="settings_disconnect_title">להתנתק מתן ביס?</string>
+    <string name="settings_disconnect_text">השוברים והסימונים נשארים בטלפון, והקופה ממשיכה לעבוד. הסנכרון, תזכורת היתרה והקנייה ייעצרו עד שתתחבר שוב עם קוד חדש.</string>
+    <string name="settings_disconnect">התנתק</string>
+    <string name="settings_purchase_api_dialog_title">להפעיל קנייה מתוך האפליקציה?</string>
+    <string name="settings_purchase_api_dialog_text">רצף הקריאות לקנייה עוד לא אומת מול תן ביס, כך שקנייה עלולה להיכשל או להתנהג אחרת מהצפוי. קנייה בתן ביס אי אפשר לבטל. כל קנייה עדיין דורשת אישור בטביעת אצבע.</string>
+    <string name="settings_enable">הפעל</string>
+    <string name="settings_reminder_time">שעת התזכורת היומית</string>
+    <string name="settings_last_call_time">שעת התזכורת האחרונה</string>
+    <string name="settings_quiet_start">שעות שקט: התחלה</string>
+    <string name="settings_quiet_end">שעות שקט: סיום</string>
+    <string name="settings_connected">מחובר</string>
+    <string name="settings_expired">החיבור פג</string>
+    <string name="settings_broken">הסנכרון שבור</string>
+    <string name="settings_disconnected">לא מחובר</string>
+    <string name="settings_last_sync_ok">סנכרון אחרון שהצליח: %s</string>
+    <string name="settings_no_sync_yet">עדיין לא היה סנכרון שהצליח</string>
+    <string name="settings_expired_note">תן ביס מבקשת קוד חד-פעמי חדש. השוברים השמורים והקופה ממשיכים לעבוד.</string>
+    <string name="settings_broken_note">תן ביס שינתה משהו והסנכרון לא עובד. השוברים השמורים והקופה ממשיכים לעבוד; הקנייה ותזכורת היתרה מושבתות.</string>
+    <string name="settings_disconnected_note">השוברים השמורים והקופה עובדים גם כך. בלי חיבור אין סנכרון, תזכורת יתרה או קנייה.</string>
+    <string name="settings_offline_note">הניסיון האחרון נכשל כי לא הייתה רשת. האפליקציה תנסה שוב בלילה.</string>
+    <string name="settings_connect">התחבר לתן ביס</string>
+    <string name="settings_sync_now">סנכרן עכשיו</string>
+    <string name="settings_reconnect">התחבר מחדש</string>
+    <string name="day_short_sun">א׳</string>
+    <string name="day_short_mon">ב׳</string>
+    <string name="day_short_tue">ג׳</string>
+    <string name="day_short_wed">ד׳</string>
+    <string name="day_short_thu">ה׳</string>
+    <string name="day_short_fri">ו׳</string>
+    <string name="day_short_sat">ש׳</string>
+    <string name="day_sun">יום ראשון</string>
+    <string name="day_mon">יום שני</string>
+    <string name="day_tue">יום שלישי</string>
+    <string name="day_wed">יום רביעי</string>
+    <string name="day_thu">יום חמישי</string>
+    <string name="day_fri">יום שישי</string>
+    <string name="day_sat">שבת</string>
+    <string name="settings_reminder_title">תזכורת יתרה יומית</string>
+    <string name="settings_reminder_on">פועלת, בימי תקציב, כשנשארה יתרה לשובר</string>
+    <string name="settings_off_feminine">כבויה</string>
+    <string name="settings_change_time">שינוי שעה</string>
+    <string name="settings_budget_days">ימי תקציב</string>
+    <string name="settings_budget_days_hint">הימים שבהם יש לך תקציב יומי בתן ביס</string>
+    <string name="settings_no_budget_days">לא נבחר אף יום, ולכן לא תהיה תזכורת יתרה.</string>
+    <string name="settings_last_call_title">תזכורת אחרונה</string>
+    <string name="settings_last_call_on">פועלת, לפני שהתקציב מתאפס בלילה</string>
+    <string name="settings_expiry_title">שובר עומד לפוג</string>
+    <string name="settings_expiry_on">פועלת, 7 ימים ויום אחד לפני</string>
+    <string name="settings_vendor">רשת מועדפת</string>
+    <string name="settings_vendor_hint">הרשת שהתזכורת מציעה לקנות בה שובר</string>
+    <string name="settings_amount">סכום השובר</string>
+    <string name="settings_amount_hint">שובר אחד בכל קנייה, לכל היותר פעם ביום</string>
+    <string name="settings_biometric_note">כל קנייה דורשת אישור בטביעת אצבע</string>
+    <string name="settings_purchase_api_title">קנייה מתוך האפליקציה (לא מאומת)</string>
+    <string name="settings_purchase_api_on">פועל, מתג למפתחים. רצף הקריאות לקנייה עוד לא אומת מול תן ביס. כשהמתג כבוי, האפליקציה פותחת את תן ביס והקנייה נעשית שם.</string>
+    <string name="settings_purchase_api_off">כבוי, מתג למפתחים. רצף הקריאות לקנייה עוד לא אומת מול תן ביס. כשהמתג כבוי, האפליקציה פותחת את תן ביס והקנייה נעשית שם.</string>
+    <string name="settings_developers">למפתחים</string>
+    <string name="settings_battery">חיסכון בסוללה</string>
+    <string name="settings_battery_ok">האפליקציה מוחרגת, התזכורות ירוצו</string>
+    <string name="settings_battery_bad">האפליקציה לא מוחרגת. אנדרואיד עלול לעצור את התזכורת ואת הסנכרון הלילי</string>
+    <string name="settings_ok">תקין</string>
+    <string name="settings_battery_not_exempt">לא מוחרגת</string>
+    <string name="settings_battery_open">פתח את הגדרת הסוללה</string>
+    <string name="settings_battery_exempt">החרג מחיסכון בסוללה</string>
+    <string name="settings_notifications">התראות</string>
+    <string name="settings_notifications_ok">האפליקציה יכולה להציג תזכורות</string>
+    <string name="settings_notifications_bad">ההתראות חסומות, התזכורות לא יופיעו</string>
+    <string name="settings_notifications_blocked">חסומות</string>
+    <string name="settings_notifications_open">פתח את הגדרות ההתראות</string>
+
+    <!-- Settings view model -->
+    <string name="settings_sync_ok_new">הסנכרון הצליח, %s חדשים</string>
+    <string name="settings_sync_ok_none">הסנכרון הצליח, אין שוברים חדשים</string>
+    <string name="settings_sync_failed_offline">הסנכרון נכשל: אין רשת, או שתן ביס לא ענתה</string>
+    <string name="settings_sync_failed_session">הסנכרון נכשל: החיבור לתן ביס פג</string>
+    <string name="settings_sync_failed_api">הסנכרון נכשל: תן ביס ענתה במשהו לא צפוי</string>
+    <string name="settings_sync_failed">הסנכרון נכשל</string>
+
+    <!-- Common -->
+    <string name="cancel">ביטול</string>
+
+
+    <!-- Checkout: amount (ui/checkout/AmountStep.kt) -->
+    <string name="close">סגירה</string>
+    <string name="amount_no_vouchers_body">אין כרגע שובר שאפשר לסרוק. משלמים בכרטיס.</string>
+    <string name="back">חזרה</string>
+    <string name="amount_question">כמה יוצא בקופה?</string>
+    <string name="amount_no_amount">בלי סכום — ישר לשובר הקרוב לפקיעה</string>
+    <string name="amount_vouchers_to_scan">השוברים שייסרקו</string>
+    <string name="amount_rule">הסכום בשוברים לא יעבור את סכום הקנייה</string>
+    <string name="amount_in_vouchers">בשוברים</string>
+    <string name="amount_by_card">בכרטיס</string>
+    <string name="amount_too_small">אין שובר שמתאים לסכום הזה — משלמים בכרטיס</string>
+    <string name="amount_none_chosen">לא נבחרו שוברים — משלמים בכרטיס</string>
+    <string name="amount_where">איפה קונים?</string>
+    <string name="amount_field_description">סכום הקנייה בשקלים</string>
+    <string name="amount_vouchers_of">שוברים של %s</string>
+    <string name="amount_one_less">שובר של %s אחד פחות</string>
+    <string name="amount_count_of">%1$s של %2$s</string>
+    <string name="amount_one_more">שובר של %s אחד יותר</string>
+    <string name="amount_bigger_than_purchase">גדול מהקנייה — לא בשימוש</string>
+    <string name="amount_in_use">בשימוש</string>
+    <string name="amount_no_room">אין לו מקום בסכום הזה — לא בשימוש</string>
+    <string name="amount_not_used">לא בשימוש בקנייה הזאת</string>
+    <string name="amount_voucher_of">שובר של %s</string>
+    <plurals name="amount_show_barcodes">
+        <item quantity="one">להציג ברקוד אחד</item>
+        <item quantity="two">להציג %d ברקודים</item>
+        <item quantity="many">להציג %d ברקודים</item>
+        <item quantity="other">להציג %d ברקודים</item>
+    </plurals>
+    <plurals name="amount_you_have">
+        <item quantity="one">יש לך אחד</item>
+        <item quantity="two">יש לך %d, הקרובים לפקיעה ראשונים</item>
+        <item quantity="many">יש לך %d, הקרובים לפקיעה ראשונים</item>
+        <item quantity="other">יש לך %d, הקרובים לפקיעה ראשונים</item>
+    </plurals>
+
+    <!-- Checkout: barcodes (ui/checkout/BarcodeStep.kt) -->
+    <string name="barcode_gone">השובר הזה כבר לא ברשימה. ממשיכים לבא.</string>
+    <string name="barcode_tenbis_used_note">תן ביס מסמנת אותו כממומש — ייתכן שהקופה תדחה אותו</string>
+    <string name="barcode_brightness">הבהירות הוגברה והמסך לא ייכבה</string>
+    <string name="barcode_to_summary">לסיכום</string>
+    <string name="barcode_next">לשובר הבא</string>
+    <string name="barcode_scanned_to_summary">נסרק — לסיכום</string>
+    <string name="barcode_scanned_next">נסרק — לשובר הבא</string>
+    <string name="barcode_not_scanned">לא נסרק</string>
+    <string name="barcode_position">שובר %1$d מתוך %2$d</string>
+    <string name="barcode_of_total">מתוך %d</string>
+    <string name="barcode_exit">יציאה מהקופה</string>
+    <string name="barcode_warning_title">רגע לפני הסריקה: תן ביס מסמנת את השובר הזה כממומש</string>
+    <string name="barcode_warning_body">%1$s %2$s. ייתכן שכבר השתמשת בו, ואז הקופה תדחה אותו.</string>
+    <string name="barcode_scan_anyway">לנסות לסרוק בכל זאת</string>
+    <string name="barcode_skip">לדלג על השובר הזה</string>
+
+    <!-- Checkout: summary (ui/checkout/SummaryStep.kt) -->
+    <string name="summary_none_used">לא מומש אף שובר</string>
+    <string name="summary_undo_all">ביטול הכול — שום שובר לא מומש</string>
+    <string name="summary_pending_note">השוברים ממתינים לאישור תן ביס, שמגיע בדרך כלל תוך שבוע-שבועיים. אם האישור לא יגיע, נבקש ממך לבדוק.</string>
+    <string name="summary_offline">בלי רשת — הסימון נשמר בטלפון ויישלח כשתהיה קליטה</string>
+    <string name="summary_done">סיום</string>
+    <string name="summary_all_vouchers">כל הקנייה של %s שולמה בשוברים</string>
+    <string name="summary_rest_by_card">ועוד %1$s בכרטיס, מתוך קנייה של %2$s</string>
+    <string name="summary_was_scanned">בעצם נסרק</string>
+    <string name="summary_group_title">%1$s %2$s × %3$d</string>
+    <string name="summary_used_confirmed">מומש, אומת בתן ביס</string>
+    <string name="summary_used_pending">מומש, ממתין לתן ביס</string>
+    <string name="summary_one_not_scanned">לא נסרק — נשאר פעיל</string>
+    <string name="summary_many_not_scanned">לא נסרקו — נשארים פעילים</string>
+    <string name="summary_undo_one_description">ביטול — השובר לא מומש</string>
+    <string name="summary_mark_one_description">בעצם נסרק — לסמן כמומש</string>
+    <string name="summary_details">פירוט</string>
+    <string name="summary_details_used_description">פירוט וביטול שוברים שמומשו</string>
+    <string name="summary_details_unused_description">פירוט שוברים שלא נסרקו</string>
+    <string name="summary_open">פתוח</string>
+    <string name="summary_closed">סגור</string>
+    <string name="summary_barcode_row">ברקוד %1$s, מסתיים ב-\u2066%2$s\u2069</string>
+    <string name="summary_undo_group">ביטול כל הקבוצה (%d)</string>
+    <string name="summary_all_scanned">כל הקבוצה נסרקה (%d)</string>
+    <plurals name="summary_used">
+        <item quantity="one">מימשת שובר אחד</item>
+        <item quantity="two">מימשת %d שוברים</item>
+        <item quantity="many">מימשת %d שוברים</item>
+        <item quantity="other">מימשת %d שוברים</item>
+    </plurals>
+
+    <!-- Checkout: resume (ui/checkout/CheckoutFlow.kt) -->
+    <string name="resume_title">להמשיך מאיפה שעצרת?</string>
+    <string name="resume_where">נעצרת בברקוד %1$d מתוך %2$d, התחלת %3$s</string>
+    <string name="resume_nothing_marked">שום שובר עוד לא סומן כמומש. השוברים מסומנים רק בסיכום, בסוף הרצף.</string>
+    <string name="resume_continue">להמשיך מברקוד %d</string>
+    <string name="resume_start_over">להתחיל מחדש</string>
+    <plurals name="resume_scanned_lost">
+        <item quantity="one">אם מתחילים מחדש, השובר שכבר נסרק לא יסומן כמומש.</item>
+        <item quantity="two">אם מתחילים מחדש, %d השוברים שכבר נסרקו לא יסומנו כמומשים.</item>
+        <item quantity="many">אם מתחילים מחדש, %d השוברים שכבר נסרקו לא יסומנו כמומשים.</item>
+        <item quantity="other">אם מתחילים מחדש, %d השוברים שכבר נסרקו לא יסומנו כמומשים.</item>
+    </plurals>
+
+    <!-- Review questions (ui/voucher/VoucherMarks.kt) -->
+    <string name="review_mine_source">מומש לפי הסימון שלך</string>
+    <string name="review_mine_headline">סימנת מומש ותן ביס עדיין מראה פעיל</string>
+    <string name="review_mine_explanation">סימנת שמומש%s, ואחרי שלושה שבועות תן ביס עדיין מראה אותו פעיל. אולי הקופה לא סרקה אותו — ואז הכסף עדיין שם.</string>
+    <string name="review_return_active">החזר לפעיל</string>
+    <string name="review_returned_active">הוחזר לפעיל</string>
+    <string name="review_keep_used">השאר מומש</string>
+    <string name="review_kept_used">נשאר מומש</string>
+    <string name="review_mine_footnote">\"השאר מומש\" משאיר אותו מחוץ ליתרה, ולא נשאל עליו שוב.</string>
+    <string name="review_tenbis_source">מומש לפי תן ביס</string>
+    <string name="review_marked_used">סומן כמומש</string>
+    <string name="review_on_day">ב-%s</string>
+
+    <!-- Voucher details (ui/voucher/VoucherDetailsModel.kt) -->
+    <string name="details_not_marked_yet">עוד לא סימנת</string>
+    <string name="details_mark_used">סמן כמומש</string>
+    <string name="details_used_it">השתמשתי בו — סמן כמומש</string>
+    <string name="details_explain_pending">סימנת שהשובר מומש, והוא כבר לא נספר ביתרה. תן ביס מאשרת בדרך כלל תוך שבוע עד שבועיים.</string>
+    <string name="details_explain_confirmed">גם הסימון שלך וגם תן ביס אומרים שהשובר מומש.</string>
+    <string name="details_explain_expired">תוקף השובר עבר, והוא לא נספר ביתרה.</string>
+    <string name="details_explain_cancelled">ההזמנה בוטלה בתן ביס. השובר לא נספר ביתרה ונשאר בהיסטוריה.</string>
+    <string name="details_added_manually">נוסף ידנית</string>
+    <string name="details_bought">נקנה</string>
+    <string name="details_seen_in_sync">זוהה בסנכרון של %s</string>
+    <string name="details_tenbis_says_used">תן ביס מסמנת שמומש</string>
+    <string name="details_branch">%1$s, סניף %2$s</string>
+    <string name="details_confirmed_by_tenbis">אומת בתן ביס</string>
+    <string name="details_waiting_tenbis">ממתין — תן ביס מעדכנת באיחור של שבוע עד שבועיים</string>
+    <string name="details_not_yet">עוד לא</string>
+    <string name="details_expired">פג תוקף</string>
+    <string name="details_cancelled_at_tenbis">בוטל בתן ביס</string>
+    <string name="details_order_gone">ההזמנה כבר לא קיימת בתן ביס</string>
+    <string name="details_date_unknown">תאריך לא ידוע</string>
+    <string name="details_used">מומש</string>
+    <string name="details_cancelled">בוטל</string>
+    <string name="details_still_mine">עדיין אצלי</string>
+    <string name="details_still_mine_done">נשאר פעיל, לא נשאל שוב</string>
+
+    <!-- Review list (ui/review/ReviewModel.kt) -->
+    <string name="review_bought_on">נקנה ב-%s</string>
+    <string name="review_barcode_tail">ברקוד \u2066…%s\u2069</string>
+
+    <!-- Voucher details screen (ui/voucher/VoucherDetailsScreen.kt) -->
+    <string name="details_title">%1$s, %2$s</string>
+    <string name="details_voucher">שובר</string>
+    <string name="details_not_found">השובר לא נמצא</string>
+    <string name="details_maybe_deleted">ייתכן שהוא נמחק מהרשימה.</string>
+    <string name="details_forgotten_body">השובר נקנה הרבה לפני שאר השוברים הפעילים שלך, ועדיין לא מומש. ייתכן שכבר השתמשת בו ותן ביס לא עדכנה.</string>
+    <string name="details_what_happened">מה קרה לשובר</string>
+    <string name="details_expiry_date">תוקף: %s</string>
+    <string name="details_no_barcode">לא נשמר ברקוד לשובר הזה</string>
+    <string name="details_happened">קרה</string>
+    <string name="details_not_happened">עוד לא קרה</string>
+    <string name="details_amount">סכום</string>
+    <string name="details_vendor">רשת</string>
+    <string name="details_expiry">תוקף</string>
+    <string name="details_unknown">לא ידוע</string>
+    <string name="details_order_number">מספר הזמנה</string>
+    <string name="details_note">הערה</string>
+    <string name="details_note_placeholder">למשל: הקופה דחתה את השובר</string>
+    <string name="details_save_note">שמירת ההערה</string>
+    <string name="details_note_saved">ההערה שמורה</string>
+
+    <!-- History (ui/history) -->
+    <string name="history_title">היסטוריה</string>
+    <string name="history_empty_title">עוד אין היסטוריה</string>
+    <string name="history_empty_body">שוברים שמימשת או שפג תוקפם יופיעו כאן, לפי חודש.</string>
+    <string name="history_more_months">הצג חודשים קודמים</string>
+    <string name="history_expired_unused">פגו בלי שימוש</string>
+    <string name="history_month_used">מימשת %s</string>
+    <string name="history_month_expired">, פגו %s</string>
+    <string name="history_row_title">%1$s %2$s × %3$d, %4$s</string>
+    <string name="history_voucher_of">שובר %s</string>
+    <string name="history_used_in_month">מימשת ב%s</string>
+
+    <!-- Review screen (ui/review/ReviewScreen.kt) -->
+    <string name="review_title">לבדיקה</string>
+    <string name="review_intro">הסימון שלך ותן ביס לא מסכימים. רק אתה יודע מה קרה בקופה.</string>
+    <string name="review_none_left">אין עוד שוברים לבדיקה.</string>
+    <string name="review_open_voucher">לפרטי השובר ולברקוד</string>
+
+    <!-- Bottom tabs (ui/nav/AppNav.kt) -->
+    <string name="tab_vouchers">שוברים</string>
+
+    <!-- Status words (ui/components/Components.kt) -->
+    <string name="status_active">פעיל</string>
+    <string name="status_used_confirmed">מומש, אומת</string>
+
+    <!-- Shared voucher parts (ui/voucher/SharedUi.kt) -->
+    <string name="open_voucher">פתח את פרטי השובר</string>
+    <string name="group_hide">הסתר את השוברים</string>
+    <string name="group_show">הצג את השוברים</string>
+    <string name="line_barcode_ends">ברקוד שמסתיים ב-%s</string>
+
+    <string name="barcode_to_scan">ברקוד לסריקה</string>
+
+    <!-- Opening 10bis (purchase/TenbisLauncher.kt) -->
+    <string name="tenbis_cannot_open">לא נמצאה אפליקציה או דפדפן שיפתחו את תן ביס</string>
+
+    <!-- Onboarding (ui/onboarding) -->
+    <string name="onboarding_step_of">שלב %1$d מתוך %2$d</string>
+
+    <!-- Login errors (sync/TenbisSession.kt) -->
+    <string name="login_unknown_email">תן ביס לא מכירה את האימייל הזה</string>
+    <string name="login_request_new_code">צריך לבקש קוד חדש</string>
+    <string name="login_wrong_code">הקוד שגוי או שפג תוקפו</string>
+    <string name="login_offline">אין חיבור לרשת. נסה שוב כשתהיה קליטה</string>
+    <string name="login_tenbis_broken">תן ביס לא עונה כצפוי. נסה שוב מאוחר יותר</string>
+    <string name="session_stays_on_phone">פרטי ההתחברות לתן ביס נשמרים רק בטלפון הזה, מוצפנים. הם לא עולים לשרת.</string>
+    <string name="onboarding_offline">אין רשת</string>
+    <string name="onboarding_error">שגיאה</string>
+    <string name="onboarding_attention">שים לב</string>
+    <string name="email_label">האימייל שלך בתן ביס</string>
+    <string name="code_label">קוד אימות</string>
+    <string name="code_description">קוד אימות, %d ספרות</string>
+    <string name="time_pick_clock">בחירה בשעון</string>
+    <string name="time_type">הקלדת שעה</string>
+    <string name="ok">אישור</string>
+
+    <!-- Login (ui/onboarding/LoginBlocks.kt) -->
+    <string name="login_check_email">בדוק שזה האימייל שאיתו אתה נכנס לתן ביס.</string>
+    <string name="login_email_example">צריך כתובת אימייל מלאה, למשל %s</string>
+    <string name="login_sending_code">שולח קוד…</string>
+    <string name="login_try_again">נסה שוב</string>
+    <string name="login_send_code">שלח לי קוד</string>
+    <string name="login_checking_code">בודק את הקוד…</string>
+    <string name="login_code_hint">המקלדת תציע את הקוד כשה-SMS יגיע</string>
+    <string name="login_retype_code">אפשר להקליד שוב, או לבקש קוד חדש אם הקוד פג.</string>
+    <string name="login_new_code_sent">נשלח קוד חדש. הקוד הקודם כבר לא תקף.</string>
+    <string name="login_code_old">הקוד נשלח לפני יותר מ-10 דקות וייתכן שפג תוקפו. אפשר לבקש קוד חדש.</string>
+    <string name="login_verifying">מאמת…</string>
+    <string name="login_sending_new_code">שולח קוד חדש…</string>
+    <string name="login_verify">אימות והתחברות</string>
+    <string name="login_resend_in">לא הגיע? אפשר לבקש קוד חדש בעוד %s</string>
+    <string name="login_resend">לא הגיע? שלח קוד חדש</string>
+
+    <!-- Reconnect (ui/onboarding/ReconnectScreen.kt) -->
+    <string name="reconnect_title">התחברות מחדש לתן ביס</string>
+    <string name="reconnect_body">תן ביס מבקשת קוד חד-פעמי חדש. השוברים השמורים והקופה ממשיכים לעבוד גם בלי זה; הקוד מחזיר את הסנכרון ואת התזכורת היומית.</string>
+    <string name="reconnect_code_by_sms">הקוד נשלח ב-SMS לטלפון של החשבון</string>
+    <string name="reconnect_change_email">שנה אימייל</string>
+
+    <!-- Permissions (ui/onboarding/PermissionsStep.kt) -->
+    <string name="permissions_title">תזכורות והרשאות</string>
+    <string name="permissions_body">שלושה דברים קטנים כדי שהתזכורות יגיעו בזמן. הכול אפשר לשנות אחר כך בהגדרות.</string>
+    <string name="continue_label">המשך</string>
+    <string name="permissions_allowed">מאושרות</string>
+    <string name="permissions_not_allowed">לא מאושרות</string>
+    <string name="permissions_notifications_text">תזכורת לקנות שובר, ושוברים שעומדים לפוג. לכל היותר שתי התראות ביום.</string>
+    <string name="permissions_allow_notifications">אשר התראות</string>
+    <string name="permissions_daily_reminder">תזכורת יומית</string>
+    <string name="permissions_reminder_text">בשעה הזאת, בימים שיש בהם תקציב, האפליקציה בודקת אם נשארה יתרה ומציעה לקנות שובר אחד.</string>
+    <string name="permissions_change_time">שנה שעה</string>
+    <string name="permissions_exempt">מוחרגת</string>
+    <string name="permissions_battery_text">בלי החרגה אנדרואיד עלול לעצור את התזכורת ואת הסנכרון הלילי.</string>
+
+    <!-- Onboarding flow (ui/onboarding/OnboardingFlow.kt) -->
+    <string name="onboarding_email_title">מה האימייל שלך בתן ביס?</string>
+    <string name="onboarding_email_body">תן ביס תשלח קוד חד-פעמי ב-SMS לטלפון שמחובר לחשבון. אין סיסמה.</string>
+    <string name="onboarding_code_title">מה הקוד ששלחו לך?</string>
+    <string name="onboarding_code_body">תן ביס שלחה קוד בן %1$d ספרות ב-SMS לטלפון שמחובר לחשבון של %2$s</string>
+    <string name="welcome_title">שוברי הסופר שלך, מוכנים לקופה</string>
+    <string name="welcome_body">האפליקציה מראה אילו שוברי תן ביס פעילים יש לך, ומציגה את הברקודים אחד אחרי השני בקופה.</string>
+    <string name="welcome_ticket_caption">12 ברקודים של ₪15, אחד אחרי השני</string>
+    <string name="welcome_start">בוא נתחיל</string>
+    <string name="welcome_checkout_title">לקופה בשתי לחיצות</string>
+    <string name="welcome_checkout_text">ברקוד במסך מלא, והבא אחריו בלחיצה אחת. עובד גם בלי קליטה.</string>
+    <string name="welcome_active_title">יודעים מה פעיל</string>
+    <string name="welcome_active_text">הסכום הזמין נכון תמיד, והשוברים שפגים בקרוב עולים ראשונים.</string>
+    <string name="welcome_reminder_title">תזכורת לקנות שובר</string>
+    <string name="welcome_reminder_text">פעם ביום, לפני שהתקציב מתאפס. שום קנייה בלי אישור שלך.</string>
+    <string name="widget_step_title">הכול מוכן</string>
+    <string name="widget_step_body">עוד דבר אחד שחוסך זמן בקופה: ווידג׳ט \"לקופה\" במסך הבית. לחיצה אחת עליו, והברקוד הראשון על המסך.</string>
+    <string name="widget_step_add">הוסף ווידג׳ט למסך הבית</string>
+    <string name="widget_step_not_now">לא עכשיו — למסך הבית</string>
+    <string name="widget_step_home">למסך הבית</string>
+    <string name="widget_step_confirm_hint">הטלפון יבקש ממך לאשר את ההוספה. אפשר להוסיף או להסיר את הווידג׳ט גם אחר כך.</string>
+    <string name="widget_step_unsupported">מסך הבית בטלפון הזה לא מאפשר הוספה מתוך האפליקציה. לחיצה ארוכה על מסך הבית ← ווידג׳טים ← השוברים שלי.</string>
+    <string name="widget_step_requested">הבקשה נשלחה למסך הבית.</string>
+    <string name="widget_step_refused">מסך הבית לא קיבל את הבקשה. אפשר להוסיף ידנית: לחיצה ארוכה על מסך הבית ← ווידג׳טים.</string>
+
+    <!-- First sync (ui/onboarding/SyncStep.kt) -->
+    <string name="first_sync_running_title">מחפשים את השוברים שלך</string>
+    <string name="first_sync_running_body">סורקים שישה חודשים אחורה בתן ביס. זה לוקח בערך דקה.</string>
+    <string name="first_sync_skip">המשך בלי לחכות — הסנכרון ימשיך ברקע</string>
+    <string name="first_sync_found">נמצאו עד עכשיו: %d</string>
+    <string name="first_sync_connecting">מתחברים לתן ביס…</string>
+    <string name="first_sync_months">עוברים על החודשים: %1$d מתוך %2$d</string>
+    <string name="first_sync_vouchers">קוראים את השוברים: %1$d מתוך %2$d</string>
+    <string name="first_sync_saving">שומרים…</string>
+    <string name="first_sync_failed_title">הסנכרון נעצר באמצע</string>
+    <string name="first_sync_failed_offline">אין חיבור לרשת, או שתן ביס לא ענתה. אפשר לנסות שוב כשתהיה קליטה.</string>
+    <string name="first_sync_failed_session">תן ביס ביקשה להתחבר מחדש לפני שהסנכרון הסתיים. צריך קוד חד-פעמי חדש.</string>
+    <string name="first_sync_failed_api">תן ביס ענתה במשהו שהאפליקציה לא מבינה. ייתכן שזה זמני; אם זה חוזר, משהו השתנה אצלם.</string>
+    <string name="first_sync_failed_unknown">משהו השתבש בזמן הסנכרון.</string>
+    <string name="first_sync_continue_without">המשך בלי סנכרון</string>
+    <string name="first_sync_failed_offline_short">הסנכרון נכשל: אין רשת</string>
+    <string name="first_sync_can_continue">אפשר להמשיך גם בלי סנכרון. האפליקציה תנסה שוב בלילה, ואפשר לסנכרן בכל רגע מההגדרות.</string>
+    <string name="first_sync_empty_title">לא נמצאו שוברים</string>
+    <string name="first_sync_empty_body">תן ביס לא החזירה שוברי סופר מששת החודשים האחרונים.</string>
+    <string name="first_sync_again">סנכרן שוב</string>
+    <string name="first_sync_empty_note">שובר חדש שתקנה יופיע אחרי הסנכרון הבא. שובר שיש לך ממקום אחר אפשר להוסיף ידנית מההגדרות.</string>
+    <string name="first_sync_skip_check">דלג — אבדוק אחר כך</string>
+    <string name="first_sync_quick_check">בדיקה מהירה</string>
+    <string name="first_sync_check_question">תן ביס מעדכנת מימושים באיחור של שבוע עד שבועיים, אז ייתכן שחלק מהשוברים האלה כבר מומשו. עדיין יש לך אותם?</string>
+    <string name="first_sync_saved_on_continue">הסימון נשמר בלחיצה על \"המשך\". אפשר לבטל אותו אחר כך מההיסטוריה.</string>
+    <string name="first_sync_none_active">אין כרגע שוברים פעילים: כולם מומשו או פגו.</string>
+    <string name="first_sync_active_one">שובר פעיל אחד, %s.</string>
+    <string name="first_sync_active_many">%1$s פעילים ב-%2$d שוברים.</string>
+    <string name="first_sync_rest_one">%s אחד נוסף כבר מומש או פג, והוא בהיסטוריה.</string>
+    <string name="first_sync_rest_many">%1$s %2$d נוספים כבר מומשו או פגו, והם בהיסטוריה.</string>
+    <string name="first_sync_scanned">נסרקו %1$d חודשים, %2$s עד %3$s</string>
+    <string name="first_sync_bought_one">נקנה %s</string>
+    <string name="first_sync_bought_many">נקנו %s</string>
+    <string name="first_sync_bought_range">נקנו %1$s עד %2$s</string>
+    <string name="first_sync_still_have">עדיין יש</string>
+    <string name="first_sync_already_used">כבר השתמשתי</string>
+    <string name="first_sync_how_many_used">בכמה מהם השתמשת?</string>
+    <string name="first_sync_closest_marked">יסומנו הקרובים ביותר לפקיעה</string>
+    <string name="first_sync_fewer">פחות</string>
+    <string name="first_sync_more">יותר</string>
+    <plurals name="first_sync_found_count">
+        <item quantity="one">נמצא שובר אחד</item>
+        <item quantity="two">נמצאו %d שוברים</item>
+        <item quantity="many">נמצאו %d שוברים</item>
+        <item quantity="other">נמצאו %d שוברים</item>
+    </plurals>
+
+    <!-- Notifications (notify/Notifications.kt) -->
+    <string name="channel_purchase">תזכורת לקנות שובר</string>
+    <string name="channel_vouchers">שוברים שעומדים לפוג ולבדיקה</string>
+    <string name="channel_connection">חיבור לתן ביס וסנכרון</string>
+    <string name="notify_balance_last_call">תזכורת אחרונה: נשארו ₪%s היום</string>
+    <string name="notify_balance">נשארו ₪%s היום</string>
+    <string name="notify_balance_offer">לקנות שובר %1$s של ₪%2$d? היתרה מתאפסת בלילה.</string>
+    <string name="notify_buy">לקנייה</string>
+    <string name="notify_not_today">לא היום</string>
+    <string name="notify_bought">השובר נקנה</string>
+    <string name="notify_purchase_unclear">לא ברור אם הקנייה עברה</string>
+    <string name="notify_purchase_failed">הקנייה לא הצליחה</string>
+    <string name="digest_use_soon">כדאי להשתמש בהם בקנייה הבאה</string>
+    <string name="digest_disagree">תן ביס ואתה לא מסכימים על שובר</string>
+    <string name="notify_open">פתח</string>
+    <string name="notify_session_title">צריך להתחבר מחדש לתן ביס</string>
+    <string name="notify_session_text">השוברים השמורים והקופה ממשיכים לעבוד. הסנכרון מחכה לקוד חדש.</string>
+    <string name="notify_connect">התחבר</string>
+    <string name="notify_sync_broken_title">הסנכרון עם תן ביס לא עובד</string>
+    <string name="notify_sync_broken_text">שני לילות ברצף בלי סנכרון. השוברים השמורים עדיין שמישים.</string>
+    <plurals name="digest_last_day">
+        <item quantity="one">שובר אחד פג היום או מחר</item>
+        <item quantity="two">%d שוברים פגים היום או מחר</item>
+        <item quantity="many">%d שוברים פגים היום או מחר</item>
+        <item quantity="other">%d שוברים פגים היום או מחר</item>
+    </plurals>
+    <plurals name="digest_this_week">
+        <item quantity="one">שובר אחד פג השבוע</item>
+        <item quantity="two">%d שוברים פגים השבוע</item>
+        <item quantity="many">%d שוברים פגים השבוע</item>
+        <item quantity="other">%d שוברים פגים השבוע</item>
+    </plurals>
+    <plurals name="digest_review">
+        <item quantity="one">שובר אחד מחכה לבדיקה</item>
+        <item quantity="two">%d שוברים מחכים לבדיקה</item>
+        <item quantity="many">%d שוברים מחכים לבדיקה</item>
+        <item quantity="other">%d שוברים מחכים לבדיקה</item>
+    </plurals>
+
+    <!-- Purchase (purchase/PurchaseManager.kt) -->
+    <string name="purchase_already_today">כבר נקנה שובר היום. קונים שובר אחד ביום.</string>
+    <string name="purchase_offline">אין חיבור לרשת, אז אי אפשר לבדוק יתרה או לקנות.</string>
+    <string name="purchase_session">צריך להתחבר מחדש לתן ביס לפני קנייה.</string>
+    <string name="purchase_api">תן ביס לא עונה כצפוי, אז הקנייה מושבתת.</string>
+    <string name="purchase_no_balance_read">לא הצלחתי לקרוא את היתרה היומית.</string>
+    <string name="purchase_no_balance">לא נשארה יתרה היום.</string>
+    <string name="purchase_no_dish">אין לי את פרטי השובר של %1$s ב-₪%2$d.</string>
+    <string name="purchase_in_progress">קנייה כבר מתבצעת</string>
+    <string name="purchase_already_today_short">כבר נקנה שובר היום</string>
+    <string name="purchase_no_dish_short">אין פרטי שובר</string>
+
+    <!-- Purchase confirmation (ui/purchase/BiometricConfirm.kt) -->
+    <string name="biometric_no_lock">בטלפון לא מוגדרת טביעת אצבע וגם לא נעילת מסך, ובלי אישור כזה האפליקציה לא קונה. אפשר להגדיר נעילה בהגדרות הטלפון, או לקנות באפליקציה או באתר של תן ביס.</string>
+    <string name="biometric_cancelled">האישור בוטל. לא נקנה דבר.</string>
+    <string name="biometric_not_opened">חלון האישור לא נפתח. לא נקנה דבר.</string>
+    <string name="biometric_failed">האישור לא הצליח (%s). לא נקנה דבר.</string>
+
+    <!-- Purchase screen (ui/purchase) -->
+    <string name="purchase_rechecked">עבר זמן מאז שהיתרה נבדקה, אז היא נבדקה שוב. אפשר לעבור על הפרטים ולאשר.</string>
+    <string name="purchase_check_failed">בדיקת היתרה לא הצליחה.</string>
+    <string name="purchase_done_waiting">שובר %1$s של ₪%2$d מחכה ברשימה.</string>
+    <string name="purchase_unknown_found">הרשת נפלה באמצע הקנייה, אבל הסנכרון מצא את השובר החדש.</string>
+    <string name="purchase_unknown_unchecked">לא ברור אם הקנייה עברה, ולא הצלחתי לבדוק. כדאי לבדוק בתן ביס לפני שמנסים שוב.</string>
+    <string name="purchase_unknown_not_found">הסנכרון לא מצא שובר חדש. כדאי לבדוק בתן ביס לפני שמנסים שוב.</string>
+    <string name="confirm_title">קניית שובר %1$s ב-%2$s</string>
+    <string name="confirm_subtitle">שובר אחד, %s</string>
+    <string name="confirm_no_undo">אין ביטול אחרי הקנייה.</string>
+    <string name="purchase_in_progress_title">מתבצע…</string>
+    <string name="purchase_buying">קונה שובר אחד של %1$s ב-%2$s. כדאי להשאיר את האפליקציה פתוחה עד שתגיע תשובה.</string>
+    <string name="purchase_added">שובר %1$s של %2$s נוסף לרשימת השוברים.</string>
+    <string name="purchase_to_vouchers">לשוברים</string>
+    <string name="purchase_retry_note">\"נסה שוב\" בודק את היתרה מחדש ומבקש אישור מחדש לפני כל קנייה.</string>
+    <string name="purchase_open_tenbis">פתח בתן ביס</string>
+    <string name="purchase_close">סגור</string>
+    <string name="purchase_unknown_body">משהו השתבש באמצע הקנייה, לפני שהגיעה תשובה ברורה מתן ביס.</string>
+    <string name="purchase_unknown_found_body">הסנכרון שרץ מיד אחר כך מצא שובר חדש, כלומר הקנייה כנראה עברה. השובר ברשימה.</string>
+    <string name="purchase_unknown_not_found_body">הסנכרון שרץ מיד אחר כך לא מצא שובר חדש. ייתכן שהקנייה לא עברה, וייתכן שהשובר יופיע בסנכרון הבא.</string>
+    <string name="purchase_unknown_unchecked_body">לא הצלחתי לבדוק אם נקנה שובר. ייתכן שהקנייה עברה.</string>
+    <string name="purchase_no_retry">כדי לא לקנות פעמיים, מכאן לא מנסים שוב. אפשר לבדוק בתן ביס מה קרה.</string>
+    <string name="purchase_off_title">הקנייה באפליקציה עדיין כבויה</string>
+    <string name="purchase_off_body">קנייה מתוך האפליקציה תופעל רק אחרי שצעדי הקנייה מול תן ביס ייבדקו. שום דבר לא נשלח לתן ביס ולא נקנה דבר.</string>
+    <string name="purchase_off_alternative">בינתיים אפשר לקנות את השובר באפליקציה או באתר של תן ביס.</string>
+    <string name="purchase_unavailable_title">אי אפשר לקנות עכשיו</string>
+    <string name="purchase_try_vendor">לבדוק שובר של %s במקום</string>
+    <string name="purchase_check_again">בדוק שוב</string>
+    <string name="purchase_close_without_buying">סגירה בלי לקנות</string>
+    <string name="purchase_pane">קניית שובר</string>
+    <string name="purchase_checking">בודק יתרה בתן ביס…</string>
+    <string name="purchase_checking_body">היתרה נבדקת עכשיו מחדש, כדי שההצעה תתאים למה שנשאר היום.</string>
+    <string name="purchase_confirm_question">לאשר את הקנייה?</string>
+    <string name="purchase_for_today">שובר להיום</string>
+    <string name="purchase_off_ready">קנייה מתוך האפליקציה עדיין כבויה, עד שצעדי הקנייה מול תן ביס ייבדקו. את השובר הזה אפשר לקנות באפליקציה או באתר של תן ביס.</string>
+    <string name="purchase_off_footer">היתרה נבדקה שוב עכשיו, מהאפליקציה לא נקנה דבר</string>
+    <string name="purchase_waiting_confirm">ממתין לאישור…</string>
+    <string name="purchase_confirm_biometric">לאשר %s בטביעת אצבע</string>
+    <string name="purchase_confirm_lock">לאשר %s בנעילת המסך</string>
+    <string name="purchase_footer">אין ביטול אחרי הקנייה, היתרה נבדקה שוב עכשיו</string>
+    <string name="purchase_one_voucher_of">שובר אחד של %s</string>
+    <string name="purchase_close_vendor_choice">סגירת בחירת הרשת</string>
+    <string name="purchase_change_vendor">שינוי רשת</string>
+    <string name="purchase_only_vendor">כרגע האפליקציה קונה רק ב%s</string>
+    <string name="purchase_how_paid">איך משלמים</string>
+    <string name="purchase_budget_today">תקציב תן ביס היום</string>
+    <string name="purchase_from_budget">משולם מתקציב היום</string>
+    <string name="purchase_of_total">%1$s מתוך %2$s</string>
+    <string name="purchase_balance_after">יתרה אחרי הקנייה</string>
+    <string name="purchase_selected">נבחר</string>
+    <string name="payment_budget_and_card">%1$s מתקציב תן ביס + %2$s מכרטיס האשראי</string>
+    <string name="payment_budget">%s מתקציב תן ביס</string>
+
+    <!-- Manual add (ui/add) -->
+    <string name="add_fix_fields">השובר לא נשמר. יש לתקן את השדות המסומנים.</string>
+    <string name="add_save_failed">השמירה לא הצליחה. אפשר לנסות שוב.</string>
+    <string name="add_amount_range">הסכום צריך להיות מספר שלם בין 1 ל-%d</string>
+    <string name="add_barcode_missing">חסר מספר ברקוד</string>
+    <string name="add_barcode_short">הברקוד קצר מדי: %1$d ספרות, צריך לפחות %2$d</string>
+    <string name="add_duplicate">שובר עם הברקוד הזה כבר שמור באפליקציה</string>
+    <string name="add_chain_name_label">שם הרשת (לא חובה)</string>
+    <string name="add_chain_name_placeholder">למשל: רמי לוי</string>
+    <string name="add_amount_label">סכום בשקלים</string>
+    <string name="add_barcode_label">מספר הברקוד</string>
+    <string name="add_barcode_hint">ספרות בלבד, %1$d עד %2$d. הוקלדו %3$d.</string>
+    <string name="add_expiry_label">תוקף (לא חובה)</string>
+    <string name="add_no_expiry_hint">בלי תאריך השובר יוצג עם \"תוקף לא ידוע\", אחרי השוברים שיש להם תוקף.</string>
+    <string name="add_valid_until_change">בתוקף עד %s, שינוי</string>
+    <string name="add_pick_expiry">בחירת תאריך תוקף</string>
+    <string name="add_remove_expiry">הסרת תאריך התוקף</string>
+    <string name="add_note_label">הערה (לא חובה)</string>
+    <string name="add_note_placeholder">למשל: מתנה מהעבודה</string>
+    <string name="add_saving">שומר…</string>
+    <string name="add_save">שמירת השובר</string>
+    <string name="add_error">שגיאה: %s</string>
+    <string name="add_preview">כך הברקוד ייראה בקופה</string>
+    <string name="add_preview_later">הברקוד יוצג כאן אחרי %d ספרות, כדי שיהיה קל להשוות לשובר.</string>
+</resources>
