@@ -30,24 +30,10 @@ class VoucherRulesTest {
     }
 
     @Test
-    fun `marked used but unconfirmed after three weeks goes to review`() {
-        val marked = voucher().markUsed(at("2026-10-01"))
-        assertEquals(VoucherStatus.REVIEW_UNCONFIRMED, marked.status(now))
-        assertEquals(VoucherStatus.USED_PENDING, marked.status(at("2026-10-20")))
-    }
-
-    @Test
-    fun `answering a review settles it either way`() {
-        val overdue = voucher().markUsed(at("2026-10-01"))
-        assertEquals(VoucherStatus.USED_PENDING, overdue.resolveReview(asUsed = true, nowMillis = now).status(now))
-        assertEquals(VoucherStatus.ACTIVE, overdue.resolveReview(asUsed = false, nowMillis = now).status(now))
-    }
-
-    @Test
     fun `10bis says used and I did not mark it - used and confirmed, no question asked`() {
         val reported = voucher().copy(tenbisUsed = true, tenbisUsedAt = at("2026-11-05"))
         assertEquals(VoucherStatus.USED_CONFIRMED, reported.status(now))
-        assertFalse(reported.status(now).needsReview)
+        assertFalse(reported.returnedToActive(now))
         assertEquals(0 to 0, listOf(reported).available(now))
     }
 
@@ -274,10 +260,10 @@ class VoucherRulesTest {
 
     @Test
     fun `10bis used wins over an earlier answer that I still have it`() {
-        val answered = voucher("1").resolveReview(asUsed = false, nowMillis = now - 10 * TEST_DAY)
+        val answered = voucher("1").markUsed(now - 30 * TEST_DAY).markActive()
         val reported = answered.copy(tenbisUsed = true, tenbisUsedSeenAt = now - TEST_DAY)
         assertEquals(VoucherStatus.USED_CONFIRMED, reported.status(now))
-        assertEquals(VoucherStatus.USED_CONFIRMED, reported.resolveReview(asUsed = false, nowMillis = now).status(now))
+        assertEquals(VoucherStatus.USED_CONFIRMED, reported.markActive().status(now))
         assertTrue(listOf(reported).usable(now).isEmpty())
         assertEquals(0 to 0, listOf(reported).available(now))
     }

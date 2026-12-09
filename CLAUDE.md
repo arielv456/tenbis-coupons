@@ -22,7 +22,7 @@ When features conflict, priorities 1–2 win.
 - **Never suggest a voucher larger than the remaining purchase amount.** Combination ≤ purchase; the rest is paid by card.
 - Checkout picks vouchers closest to expiry first.
 - **10bis "used" is the truth; until then, my "used" mark is.** 10bis's used-status lags 1–2 weeks, so my mark counts until 10bis catches up. Once 10bis says a voucher was used, it is used (confirmed), even if I never marked it or once answered "still mine". Sync never overwrites manual marks; the rule lives in the derived status.
-- Voucher states: active → used·pending-10bis → used·confirmed; active → used·confirmed (10bis says used); active → expired; marked used but 10bis silent for 3 weeks → "for review". Also "cancelled" if the 10bis order was cancelled.
+- Voucher states: active → used·pending-10bis → used·confirmed; active → used·confirmed (10bis says used); active → expired; marked used but 10bis silent for 3 weeks → back to active by itself (a mistaken tap; the voucher screen offers "keep used", changed 09.12.2026). Also "cancelled" if the 10bis order was cancelled.
 - Every "used" mark of mine is undoable until 10bis confirms it.
 - **No purchase without my biometric confirmation.** No auto-buy, ever. Purchases cannot be cancelled at 10bis → confirm screen states that, idempotency key + one purchase per day max.
 - I buy one voucher at a time, at most once a day, not every day. "Not today" = silence until tomorrow.

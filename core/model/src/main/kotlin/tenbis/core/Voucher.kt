@@ -25,7 +25,7 @@ enum class VoucherSource { TENBIS, MANUAL }
  *
  * Two groups of fields with different owners:
  *  - 10bis-owned (barcode … tenbisUsedBranch, cancelled, lastSeenAt): rewritten by every sync.
- *  - mine (manualUsed, usedAt, note, reviewResolvedAt): sync never touches them.
+ *  - mine (manualUsed, usedAt, note, reviewResolvedAt = when I said "keep used"): sync never touches them.
  *
  * Times are epoch milliseconds; [expiresOn] is an ISO date (yyyy-MM-dd).
  */
@@ -73,31 +73,36 @@ enum class VoucherStatus {
     USED_CONFIRMED,
     EXPIRED,
 
-    /** I marked it used more than [REVIEW_AFTER_DAYS] days ago and 10bis still shows it unused. */
-    REVIEW_UNCONFIRMED,
     CANCELLED,
     ;
 
-    val needsReview: Boolean get() = this == REVIEW_UNCONFIRMED
-
     /** Can be offered at the checkout. */
     val isUsable: Boolean get() = this == ACTIVE
-    val isUsed: Boolean get() = this == USED_PENDING || this == USED_CONFIRMED || this == REVIEW_UNCONFIRMED
+    val isUsed: Boolean get() = this == USED_PENDING || this == USED_CONFIRMED
 }
 
-const val REVIEW_AFTER_DAYS = 21L
+/** A used mark of mine that 10bis has not confirmed in this many days is taken back: the voucher is active again. */
+const val RETURN_AFTER_DAYS = 21L
 private const val DAY_MS = 24 * 60 * 60 * 1000L
+
+/**
+ * I marked it used more than [RETURN_AFTER_DAYS] days ago, 10bis still shows it unused, and I never
+ * said "keep it used": the mark was most likely a mistaken tap, so the voucher counts as active again
+ * (changed 09.12.2026; before, it waited in a "for review" list). The mark stays stored, so the voucher
+ * screen can say why, and "keep used" ([keepUsed]) can settle it for good.
+ */
+fun Voucher.returnedToActive(nowMillis: Long): Boolean {
+    if (cancelled || tenbisUsed || !manualUsed) return false
+    val markedAt = usedAt ?: return false
+    val kept = reviewResolvedAt != null && reviewResolvedAt >= markedAt
+    return !kept && nowMillis - markedAt > RETURN_AFTER_DAYS * DAY_MS
+}
 
 fun Voucher.status(nowMillis: Long): VoucherStatus {
     if (cancelled) return VoucherStatus.CANCELLED
-    // 10bis "used" is the truth: it beats my marks, my review answers and the expiry date.
+    // 10bis "used" is the truth: it beats my marks, my "keep used" answers and the expiry date.
     if (tenbisUsed) return VoucherStatus.USED_CONFIRMED
-    if (manualUsed) {
-        val markedAt = usedAt ?: nowMillis
-        val answered = reviewResolvedAt != null && reviewResolvedAt >= markedAt
-        val overdue = nowMillis - markedAt > REVIEW_AFTER_DAYS * DAY_MS
-        return if (overdue && !answered) VoucherStatus.REVIEW_UNCONFIRMED else VoucherStatus.USED_PENDING
-    }
+    if (manualUsed && !returnedToActive(nowMillis)) return VoucherStatus.USED_PENDING
     // Expired first: an expired voucher is never offered, whatever 10bis says about it.
     val expiry = expiryDate
     if (expiry != null && expiry.isBefore(nowMillis.toIsraelDate())) return VoucherStatus.EXPIRED
@@ -114,15 +119,11 @@ fun Voucher.markUsed(nowMillis: Long): Voucher = copy(manualUsed = true, usedAt 
 /** Undo of [markUsed]. Has no effect on the status once 10bis says "used": 10bis wins. */
 fun Voucher.markActive(): Voucher = copy(manualUsed = false, usedAt = null, reviewResolvedAt = null)
 
-/** Answer to a "for review" question. */
-fun Voucher.resolveReview(asUsed: Boolean, nowMillis: Long): Voucher =
-    if (asUsed) {
-        copy(manualUsed = true, usedAt = usedAt ?: tenbisUsedAt ?: nowMillis, reviewResolvedAt = nowMillis)
-    } else {
-        copy(manualUsed = false, usedAt = null, reviewResolvedAt = nowMillis)
-    }
+/** "Keep used" on a voucher that [returnedToActive]: it really was scanned. It stays used and never returns again. */
+fun Voucher.keepUsed(nowMillis: Long): Voucher =
+    copy(manualUsed = true, usedAt = usedAt ?: tenbisUsedAt ?: nowMillis, reviewResolvedAt = nowMillis)
 
-/** My fields of [mine] (marks, note, review answers) on this voucher. Undo uses it to put a voucher back. */
+/** My fields of [mine] (marks, note, "keep used" answers) on this voucher. Undo uses it to put a voucher back. */
 fun Voucher.withMarksOf(mine: Voucher): Voucher =
     copy(manualUsed = mine.manualUsed, usedAt = mine.usedAt, reviewResolvedAt = mine.reviewResolvedAt, checkedAt = mine.checkedAt)
 

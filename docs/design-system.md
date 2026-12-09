@@ -22,10 +22,10 @@ stub, split by a dashed tear line with a notch punched at each end. It is the on
 | `SurfaceNav` | `#121211` | bottom nav |
 | `Divider` / `DividerStrong` | `#2E2E2B` / `#33332F` | separators |
 | `Outline` / `OutlineStrong` | `#3B3B38` / `#5A5A55` | secondary button borders, tear lines |
-| `TextPrimary` | `#F4F4F0` | main text, and neutral attention (review, not scanned, sync trouble) with words + an icon |
+| `TextPrimary` | `#F4F4F0` | main text, and neutral attention (not scanned, sync trouble) with words + an icon |
 | `TextSecondary` | `#B3B3AC` | quiet text (≈ 7:1 on surface) |
 | `TextTertiary` / `TextBody` | `#D6D6D0` / `#E2E2DC` | labels, body on dark |
-| `Accent` (white) | `#FFFFFF` | **anything you act on**: primary buttons, switches, focus, the "needs your decision" row, review card header. Text on it `OnAccent #111110` |
+| `Accent` (white) | `#FFFFFF` | **anything you act on**: primary buttons, switches, focus, the "needs your decision" row. Text on it `OnAccent #111110` |
 | `Money` (price-tag yellow) | `#FFD21A` | **only money you can spend now, and the days it arrives**: home checkout tag, "בשוברים" total, current stub, the voucher being bought, the widget, chosen budget days in settings |
 | `Live` (status green) | `#6DDB7A` | **on / working / done**: switch tracks when on, "מחובר", sync progress, first-sync check mark, permission granted, new code sent. Text, dots, stamps and tracks on the dark ground, never ticket paper. Hue 127°, 44° from Shufersal turquoise |
 | `Expiry` (stamp red) | `#FF6A5C` | expiry ("פגים בעוד 6 ימים", "פג תוקף") **and** a broken session — both mean "act soon" |
@@ -75,11 +75,10 @@ No all-caps labels, no "A · B · C" strings in new copy: use a comma or a line 
 - **Checkout tag** (home): yellow ticket, "לקופה" + "N שוברים", amount, barcode mark on the stub.
 - **Voucher group**: ticket header on the store's paper (vendor + amount, expiry line, tags in ink) with "×N / ₪total" on the stub; the vouchers listed under it on the dark surface. Each voucher row: the date on its own line, tags on the next line, 8 apart.
 - **Expiring ticket**: same paper with a red outline and a dark-red expiry line.
-- **Review notice** (home): white row "N שוברים לבדיקה" — white because it waits for a decision.
-- **Review card**: white header strip (voucher, who says it was used), the question, white primary + outlined secondary.
+- **Returned mark** (voucher details): headline "חזר לפעיל", why, white primary "השאר מומש" + outlined "עדיין אצלי".
 - **Barcode card**: white; chain + expiry stamp; tear line; ₪ display; Code 128 (140 high); mono digits; LTR.
 - **Tags**: small stamps; outlined ink ("ראשון בקופה"), dashed ink (needs a look), red outline (expiry), white fill ("חדש").
-- **Status** (history, voucher details): word + shape — check (confirmed), dashed circle (pending 10bis), "!" (review), red word (expired).
+- **Status** (history, voucher details): word + shape — check (confirmed), dashed circle (pending 10bis), red word (expired).
 - **Banners**: only for session expired (red outline + red title) and sync broken (ink outline), on the surface colour, white action button.
 - **Settings**: each section opens with a full-width `OutlineStrong` line and a white Section-style (18/700) heading; rows inside a section are split by shorter, quieter `DividerStrong` lines. Lists sit on the ground; only blocks with their own buttons (connection, cloud) get a surface. Switches: green track with a dark thumb when on, an outlined dark track when off. Chosen budget days are yellow.
 - **Onboarding**: the welcome shows a yellow ₪180 ticket (illustration) and plain rows on the ground, no icon tiles or feature cards; cards 12 radius; permission states as stamps (outlined = done, dashed = missing).

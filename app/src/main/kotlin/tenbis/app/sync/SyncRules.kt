@@ -9,6 +9,7 @@ import tenbis.core.Vendor
 import tenbis.core.Voucher
 import tenbis.core.VoucherSource
 import tenbis.core.daysLeft
+import tenbis.core.returnedToActive
 
 /** The pure rules of a sync: which shops to ask, which vouchers are settled, how 10bis data maps to a voucher. */
 internal object SyncRules {
@@ -19,12 +20,16 @@ internal object SyncRules {
     private const val SETTLED_EXPIRED_DAYS = 30L
     private const val SETTLED_USED_DAYS = 90L
 
-    /** A voucher whose story is over: expired a month ago, or marked used three months ago. */
+    /**
+     * A voucher whose story is over: expired a month ago, or marked used three months ago. A mark that
+     * returned to active is not over: the voucher counts as mine again and 10bis must keep being asked.
+     */
     fun settled(voucher: Voucher, nowMillis: Long): Boolean {
         val daysLeft = voucher.daysLeft(nowMillis)
         if (daysLeft != null && daysLeft < -SETTLED_EXPIRED_DAYS) return true
         val usedAt = voucher.usedAt
-        return voucher.manualUsed && usedAt != null && nowMillis - usedAt > SETTLED_USED_DAYS * DAY_MS
+        return voucher.manualUsed && usedAt != null && nowMillis - usedAt > SETTLED_USED_DAYS * DAY_MS &&
+            !voucher.returnedToActive(nowMillis)
     }
 
     /** A 10bis voucher that 10bis has not reported as used or cancelled yet. */

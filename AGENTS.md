@@ -19,7 +19,7 @@ This file covers how to work on the code without breaking things.
   `~/Library/Android/sdk/emulator/emulator -avd tenbis_test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect`.
   The user's Play Store AVDs stay `unauthorized` when headless, so don't use them.
 - Demo data, emulator only: `adb shell am start -n app.tenbiscoupons/tenbis.app.MainActivity --es demo full`
-  (`empty` and `reset` also exist; add `--es open checkout|purchase|review|settings` to land on a screen).
+  (`empty` and `reset` also exist; add `--es open checkout|purchase|settings` to land on a screen).
 - Stop the emulator when done: `adb -s emulator-5554 emu kill`.
 - To update the phone, the user installs the release APK. It is signed with the debug key, so it installs
   over the existing app and keeps the data.
@@ -60,7 +60,7 @@ This file covers how to work on the code without breaking things.
     (`"\u2066…\u2069"`), never as raw invisible characters: Lint fails on raw ones (`BidiSpoofing`).
   - A suppression (`@Suppress("LongMethod")`) needs a comment saying why, and is a last resort.
 - For a UI refactor that should not change what the user sees, take emulator screenshots before
-  and after (home, history, settings, checkout, review, purchase, voucher details, empty state,
+  and after (home, history, settings, checkout, purchase, voucher details, empty state,
   onboarding) and compare them. Say which screens were not checked.
 - Report honestly. Don't say "everything else is fine" after a review unless the whole codebase was
   checked against the conventions too: hardcoded strings were missed once that way.
@@ -71,17 +71,20 @@ This file covers how to work on the code without breaking things.
   `Voucher.withTenbisFieldsOf`). Never write a whole voucher built from a snapshot read earlier: a
   mark made while the sync ran (it takes minutes) would be erased.
 - An undo puts the voucher back exactly as it was: `withMarksOf(previous)`. `markActive` is an
-  answer, not an undo; it changes `reviewResolvedAt`.
+  answer, not an undo; it clears `reviewResolvedAt` (the "keep used" time, set by `keepUsed`).
 - `status()` order matters:
   1. cancelled
-  2. 10bis says used → USED_CONFIRMED, whatever my marks, review answers or the expiry say
+  2. 10bis says used → USED_CONFIRMED, whatever my marks, "keep used" answers or the expiry say
      (10bis is the source of truth for "used", changed 07.12.2026)
-  3. my used mark → USED_PENDING, or REVIEW_UNCONFIRMED after 21 days without 10bis
+  3. my used mark → USED_PENDING, unless `returnedToActive` (21 days without 10bis and no "keep
+     used"): then it falls through to 4–5 (changed 09.12.2026; there is no "for review" state)
   4. expired
   5. active
 
   This lives in `status()` only: the sync still writes only 10bis-owned fields. Only ACTIVE is
   usable. A 10bis-confirmed voucher has no "back to active" action (`markActive` cannot undo it).
+  A returned voucher still has `manualUsed = true`: never read `manualUsed` as "used" — ask
+  `status()` or `returnedToActive()` (the checkout's "already marked" and the sync's "settled" do).
 - Cancelled orders: a 404 on the order details marks a voucher I hold as cancelled. This is
   UNVERIFIED. If every order checked returns 404 at once, treat it as an API change (`API_CHANGED`)
   and cancel nothing. If 10bis lists the voucher again, it is un-cancelled.

@@ -23,7 +23,7 @@ object SyncMerge {
      * Folds what 10bis says into what I hold. **Never overwrites my marks.**
      *
      * A voucher seen for the first time that 10bis already reports as used is history, not a
-     * conflict: it is stored as used and confirmed, so a first sync does not flood "for review".
+     * conflict: it is stored as used and confirmed, so it never returns to active.
      */
     fun merge(existing: Voucher?, remote: RemoteVoucher, nowMillis: Long): Voucher =
         existing?.updatedFrom(remote, nowMillis) ?: firstSeen(remote, nowMillis)
@@ -64,7 +64,7 @@ object SyncMerge {
             tenbisUsedBranch = if (remote.used) remote.usedBranch ?: tenbisUsedBranch else null,
         )
 
-    /** A voucher already used when first seen is history: marked used and answered, not "for review". */
+    /** A voucher already used when first seen is history: marked used and kept used, so it never returns to active. */
     private fun Voucher.withFirstSeenMarks(remote: RemoteVoucher, nowMillis: Long): Voucher =
         if (!remote.used) {
             this

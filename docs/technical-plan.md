@@ -48,10 +48,10 @@ Vouchers (`orderId` → voucher)
 Derived status in the app:
 - `cancelled` → **בוטל**
 - `tenbisUsed` → **מומש · מאומת**, whether or not I marked it: 10bis "used" is the truth (changed 07.12.2026)
-- `manualUsed` → **מומש · ממתין לתן ביס**; if `usedAt` > 21 days ago → **לבדיקה**
+- `manualUsed` → **מומש · ממתין לתן ביס**; if `usedAt` > 21 days ago and no "keep used" → back to **פעיל** (changed 09.12.2026; was **לבדיקה**)
 - `expiresAt` passed → **פג תוקף**
 - else → **פעיל**
-Sync never overwrites manual fields. Review answers set/clear `manualUsed` (and a `reviewResolvedAt`).
+Sync never overwrites manual fields. "Keep used" sets `reviewResolvedAt`; "still mine" clears `manualUsed`.
 
 Also in the file:
 - settings — reminder time & days, last-call time (default 20:00), quiet hours, preferred vendor.
@@ -112,7 +112,7 @@ MVP = phases 0–1: see real vouchers and redeem them at the cashier. Purchase o
 | --- | --- |
 | 10bis changes the API (already happened with RefreshToken) | URLs in one place (`TenbisEndpoints`, fixed by a rebuild), alert on failing sync, existing data stays available |
 | Terms of use prohibit automated retrieval ([terms](http://www.10bis.co.il/g10/info.aspx?page=terms_of_use)) | personal use only, one sync a day, no distribution |
-| "Used" status updates 1–2 weeks late | manual mark wins until 10bis says used; review if 10bis never confirms |
+| "Used" status updates 1–2 weeks late | manual mark wins until 10bis says used; back to active if 10bis never confirms in 3 weeks |
 | Duplicate or wrong purchase | biometric confirm for every purchase, one per day, log |
 | Android kills the worker (battery saver) | ask for battery-optimization exemption, or move to a Cloud Function later |
 | Shufersal/Victory leave 10bis (has happened) | flexible `vendor` field; already-bought vouchers stay listed |

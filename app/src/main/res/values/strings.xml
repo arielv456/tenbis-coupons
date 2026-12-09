@@ -52,12 +52,6 @@
         <item quantity="many">זמינים ב-%d שוברים</item>
         <item quantity="other">זמינים ב-%d שוברים</item>
     </plurals>
-    <plurals name="to_review">
-        <item quantity="one">שובר אחד לבדיקה</item>
-        <item quantity="two">%d שוברים לבדיקה</item>
-        <item quantity="many">%d שוברים לבדיקה</item>
-        <item quantity="other">%d שוברים לבדיקה</item>
-    </plurals>
 
     <!-- Home screen (ui/home/HomeScreen.kt) -->
     <string name="home_pending">עוד %s ממומשים וממתינים לאישור תן ביס</string>
@@ -289,18 +283,21 @@
         <item quantity="other">אם מתחילים מחדש, %d השוברים שכבר נסרקו לא יסומנו כמומשים.</item>
     </plurals>
 
-    <!-- Review questions (ui/voucher/VoucherMarks.kt) -->
-    <string name="review_mine_source">מומש לפי הסימון שלך</string>
-    <string name="review_mine_headline">סימנת מומש ותן ביס עדיין מראה פעיל</string>
-    <string name="review_mine_explanation">סימנת שמומש%s, ואחרי שלושה שבועות תן ביס עדיין מראה אותו פעיל. אולי הקופה לא סרקה אותו — ואז הכסף עדיין שם.</string>
+    <!-- Marks and returned marks (ui/voucher/VoucherMarks.kt) -->
+    <string name="returned_headline">חזר לפעיל</string>
+    <string name="returned_explanation">סימנת שמומש%s, ואחרי שלושה שבועות תן ביס עדיין מראה אותו פעיל. כנראה הקופה לא סרקה אותו, ולכן הוא חזר ליתרה ולקופה. אם הוא באמת נסרק, השאר אותו מומש.</string>
+    <string name="returned_still_mine_done">הסימון הישן נמחק</string>
+    <string name="returned_step">חזר לפעיל</string>
+    <string name="returned_step_detail">תן ביס לא אישרה מימוש תוך שלושה שבועות</string>
     <string name="review_return_active">החזר לפעיל</string>
     <string name="review_returned_active">הוחזר לפעיל</string>
     <string name="review_keep_used">השאר מומש</string>
     <string name="review_kept_used">נשאר מומש</string>
-    <string name="review_mine_footnote">\"השאר מומש\" משאיר אותו מחוץ ליתרה, ולא נשאל עליו שוב.</string>
+    <string name="returned_footnote">\"השאר מומש\" מוציא אותו מהיתרה, והוא לא יחזור שוב.</string>
     <string name="review_tenbis_source">מומש לפי תן ביס</string>
     <string name="review_marked_used">סומן כמומש</string>
     <string name="review_on_day">ב-%s</string>
+    <string name="review_bought_on">נקנה ב-%s</string>
 
     <!-- Voucher details (ui/voucher/VoucherDetailsModel.kt) -->
     <string name="details_not_marked_yet">עוד לא סימנת</string>
@@ -326,10 +323,6 @@
     <string name="details_cancelled">בוטל</string>
     <string name="details_still_mine">עדיין אצלי</string>
     <string name="details_still_mine_done">נשאר פעיל, לא נשאל שוב</string>
-
-    <!-- Review list (ui/review/ReviewModel.kt) -->
-    <string name="review_bought_on">נקנה ב-%s</string>
-    <string name="review_barcode_tail">ברקוד \u2066…%s\u2069</string>
 
     <!-- Voucher details screen (ui/voucher/VoucherDetailsScreen.kt) -->
     <string name="details_title">%1$s, %2$s</string>
@@ -363,12 +356,6 @@
     <string name="history_row_title">%1$s %2$s × %3$d, %4$s</string>
     <string name="history_voucher_of">שובר %s</string>
     <string name="history_used_in_month">מימשת ב%s</string>
-
-    <!-- Review screen (ui/review/ReviewScreen.kt) -->
-    <string name="review_title">לבדיקה</string>
-    <string name="review_intro">הסימון שלך ותן ביס לא מסכימים. רק אתה יודע מה קרה בקופה.</string>
-    <string name="review_none_left">אין עוד שוברים לבדיקה.</string>
-    <string name="review_open_voucher">לפרטי השובר ולברקוד</string>
 
     <!-- Bottom tabs (ui/nav/AppNav.kt) -->
     <string name="tab_vouchers">שוברים</string>
@@ -519,7 +506,7 @@
 
     <!-- Notifications (notify/Notifications.kt) -->
     <string name="channel_purchase">תזכורת לקנות שובר</string>
-    <string name="channel_vouchers">שוברים שעומדים לפוג ולבדיקה</string>
+    <string name="channel_vouchers">שוברים שעומדים לפוג</string>
     <string name="channel_connection">חיבור לתן ביס וסנכרון</string>
     <string name="notify_balance_last_call">תזכורת אחרונה: נשארו ₪%s היום</string>
     <string name="notify_balance">נשארו ₪%s היום</string>
@@ -530,7 +517,6 @@
     <string name="notify_purchase_unclear">לא ברור אם הקנייה עברה</string>
     <string name="notify_purchase_failed">הקנייה לא הצליחה</string>
     <string name="digest_use_soon">כדאי להשתמש בהם בקנייה הבאה</string>
-    <string name="digest_disagree">תן ביס ואתה לא מסכימים על שובר</string>
     <string name="notify_open">פתח</string>
     <string name="notify_session_title">צריך להתחבר מחדש לתן ביס</string>
     <string name="notify_session_text">השוברים השמורים והקופה ממשיכים לעבוד. הסנכרון מחכה לקוד חדש.</string>
@@ -548,12 +534,6 @@
         <item quantity="two">%d שוברים פגים השבוע</item>
         <item quantity="many">%d שוברים פגים השבוע</item>
         <item quantity="other">%d שוברים פגים השבוע</item>
-    </plurals>
-    <plurals name="digest_review">
-        <item quantity="one">שובר אחד מחכה לבדיקה</item>
-        <item quantity="two">%d שוברים מחכים לבדיקה</item>
-        <item quantity="many">%d שוברים מחכים לבדיקה</item>
-        <item quantity="other">%d שוברים מחכים לבדיקה</item>
     </plurals>
 
     <!-- Purchase (purchase/PurchaseManager.kt) -->

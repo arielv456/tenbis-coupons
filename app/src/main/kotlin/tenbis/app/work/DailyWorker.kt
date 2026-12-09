@@ -22,7 +22,6 @@ import tenbis.core.ReminderRules
 import tenbis.core.Settings
 import tenbis.core.Voucher
 import tenbis.core.boughtOn
-import tenbis.core.status
 import tenbis.core.toIsraelDate
 import java.time.LocalDate
 import java.time.ZonedDateTime
@@ -114,26 +113,22 @@ class DailyWorker
 
 private val ZonedDateTime.minuteOfDay: Int get() = hour * 60 + minute
 
-/** What the expiry / review digest has not announced yet. Each voucher is announced once per window. */
+/** What the expiry digest has not announced yet. Each voucher is announced once per window. */
 internal class DigestNews(vouchers: List<Voucher>, announced: Set<String>, expiryReminders: Boolean, private val now: Long) {
     private val expiring = (if (expiryReminders) ReminderRules.expiringNow(vouchers, now) else emptyList()).filter { key(it) !in announced }
-    private val review = vouchers.filter { it.status(now).needsReview && reviewKey(it) !in announced }
 
-    val isEmpty: Boolean get() = expiring.isEmpty() && review.isEmpty()
+    val isEmpty: Boolean get() = expiring.isEmpty()
 
     /** What to remember as announced. */
-    val keys: List<String> get() = expiring.map(::key) + review.map(::reviewKey)
+    val keys: List<String> get() = expiring.map(::key)
 
     fun counts(): DigestCounts =
         DigestCounts(
             expiringLastDay = count(ReminderRules.ExpiryWindow.LAST_DAY),
             expiringThisWeek = count(ReminderRules.ExpiryWindow.WEEK),
-            toReview = review.size,
         )
 
     private fun count(window: ReminderRules.ExpiryWindow): Int = expiring.count { ReminderRules.expiryWindow(it, now) == window }
 
     private fun key(voucher: Voucher) = "${voucher.orderId}:${ReminderRules.expiryWindow(voucher, now)?.key}"
-
-    private fun reviewKey(voucher: Voucher) = "${voucher.orderId}:review"
 }

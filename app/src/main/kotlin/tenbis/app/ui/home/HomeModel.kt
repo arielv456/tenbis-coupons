@@ -45,7 +45,6 @@ data class HomeUiState(
     val availableCount: Int = 0,
     /** ₪ I marked used that 10bis has not confirmed yet. */
     val pendingTotal: Int = 0,
-    val reviewCount: Int = 0,
     val reminderMissed: Boolean = false,
     val expiring: List<GroupRow> = emptyList(),
     val groups: List<GroupRow> = emptyList(),
@@ -106,7 +105,6 @@ private fun HomeUiState.withVouchers(text: Strings, vouchers: List<Voucher>, now
         availableTotal = available.first,
         availableCount = available.second,
         pendingTotal = vouchers.filterIndexed { index, _ -> statuses[index] == VoucherStatus.USED_PENDING }.sumOf { it.amount },
-        reviewCount = statuses.count { it.needsReview },
         expiring = ReminderRules.expiringSoon(vouchers, nowMillis).grouped().map { groupRow(text, it, nowMillis) },
         groups = usable.grouped().map { groupRow(text, it, nowMillis, marks) },
     )

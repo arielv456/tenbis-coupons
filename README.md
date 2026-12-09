@@ -21,7 +21,8 @@ with them at the checkout. Hebrew UI, built with Kotlin and Jetpack Compose.
 - **Fast checkout:** enter the purchase amount and the app picks a combination that never exceeds it (the rest goes
   on your card), then shows one barcode after another at full brightness with the screen kept on.
 - **"Used" marks you can undo** until 10bis confirms the voucher was used (its status lags by a week or two). A
-  voucher you marked but 10bis still shows as active after three weeks goes to a review list.
+  voucher you marked but 10bis still shows as active after three weeks comes back as active (the mark was likely a
+  mistaken tap); you can keep it used from the voucher screen.
 - **Nightly sync**, a daily reminder to spend the remaining budget, a home-screen widget and a checkout shortcut.
 - **Works offline at the store.** Everything is stored on the phone only: no backend, no cloud, no analytics. The
   10bis session cookies are encrypted with the Android Keystore and excluded from backups.

@@ -11,11 +11,11 @@ import tenbis.app.data.AppStore
 import tenbis.app.ui.components.Hebrew
 import tenbis.app.ui.text.Strings
 import tenbis.core.Voucher
-import tenbis.core.VoucherStatus
+import tenbis.core.keepUsed
 import tenbis.core.markActive
 import tenbis.core.markChecked
 import tenbis.core.markUsed
-import tenbis.core.resolveReview
+import tenbis.core.returnedToActive
 import tenbis.core.withMarksOf
 import javax.inject.Inject
 
@@ -29,14 +29,13 @@ internal fun minuteTicker(): Flow<Long> =
     }
 
 /** The things I can decide about a voucher. None of them touches a 10bis-owned field. */
-enum class VoucherChange { MARK_USED, MARK_ACTIVE, RESOLVE_USED, RESOLVE_ACTIVE, CHECKED }
+enum class VoucherChange { MARK_USED, MARK_ACTIVE, KEEP_USED, CHECKED }
 
 fun Voucher.changed(change: VoucherChange, nowMillis: Long): Voucher =
     when (change) {
         VoucherChange.MARK_USED -> markUsed(nowMillis)
         VoucherChange.MARK_ACTIVE -> markActive()
-        VoucherChange.RESOLVE_USED -> resolveReview(asUsed = true, nowMillis = nowMillis)
-        VoucherChange.RESOLVE_ACTIVE -> resolveReview(asUsed = false, nowMillis = nowMillis)
+        VoucherChange.KEEP_USED -> keepUsed(nowMillis)
         VoucherChange.CHECKED -> markChecked(nowMillis)
     }
 
@@ -63,13 +62,12 @@ class MarkEditor
         }
     }
 
-// --- "For review" -----------------------------------------------------------------------------
+// --- A mark that returned to active -----------------------------------------------------------
 
 data class ReviewAnswer(val label: String, val change: VoucherChange, val doneMessage: String)
 
-/** One conflict between my mark and 10bis, in words, with its two answers. */
+/** Why my used mark no longer counts, in words, with the two ways to settle it. */
 data class ReviewQuestion(
-    val source: String,
     val headline: String,
     val explanation: String,
     val primary: ReviewAnswer,
@@ -77,24 +75,22 @@ data class ReviewQuestion(
     val footnote: String,
 )
 
-/** The question to ask about [voucher], or null when its [status] is not a conflict. */
-fun reviewQuestion(text: Strings, voucher: Voucher, status: VoucherStatus): ReviewQuestion? =
-    when (status) {
-        VoucherStatus.REVIEW_UNCONFIRMED -> mineQuestion(text, voucher)
-        else -> null
+/**
+ * I marked it used three weeks ago, 10bis still shows it unused, so it is active again
+ * ([returnedToActive]). Null for any other voucher.
+ */
+fun returnedQuestion(text: Strings, voucher: Voucher, nowMillis: Long): ReviewQuestion? =
+    if (!voucher.returnedToActive(nowMillis)) {
+        null
+    } else {
+        ReviewQuestion(
+            headline = text.get(R.string.returned_headline),
+            explanation = text.get(R.string.returned_explanation, onDay(text, voucher.usedAt)),
+            primary = answer(text, R.string.review_keep_used, VoucherChange.KEEP_USED, R.string.review_kept_used),
+            secondary = answer(text, R.string.details_still_mine, VoucherChange.MARK_ACTIVE, R.string.returned_still_mine_done),
+            footnote = text.get(R.string.returned_footnote),
+        )
     }
-
-/** I marked it used long ago and 10bis never confirmed. */
-private fun mineQuestion(text: Strings, voucher: Voucher) =
-    ReviewQuestion(
-        source = text.get(R.string.review_mine_source),
-        headline = text.get(R.string.review_mine_headline),
-        explanation = text.get(R.string.review_mine_explanation, onDay(text, voucher.usedAt)),
-        primary =
-            answer(text, R.string.review_return_active, VoucherChange.RESOLVE_ACTIVE, R.string.review_returned_active),
-        secondary = answer(text, R.string.review_keep_used, VoucherChange.RESOLVE_USED, R.string.review_kept_used),
-        footnote = text.get(R.string.review_mine_footnote),
-    )
 
 private fun answer(text: Strings, label: Int, change: VoucherChange, done: Int) = ReviewAnswer(text.get(label), change, text.get(done))
 

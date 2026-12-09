@@ -22,7 +22,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.NotificationsOff
-import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -38,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -121,7 +119,7 @@ private fun LazyListScope.vouchers(state: HomeUiState, nav: AppNavigator, contex
     if (state.availableCount > 0) item(key = "hero") { Hero(state, nav) }
     if (state.offline) item(key = "offline") { OfflineLine() }
     if (state.pendingTotal > 0) item(key = "pending") { PendingLine(state.pendingTotal) }
-    notices(state, nav, context)
+    notices(state, context)
     if (state.availableCount == 0) {
         item(key = "empty") { HomeEmpty(state.sessionExpired) }
     } else {
@@ -134,18 +132,7 @@ private fun Hero(state: HomeUiState, nav: AppNavigator) {
     CheckoutHero(state.availableTotal, state.availableCount, onClick = { nav.toCheckout() }, modifier = Modifier.padding(top = 4.dp))
 }
 
-private fun LazyListScope.notices(state: HomeUiState, nav: AppNavigator, context: Context) {
-    if (state.reviewCount > 0) {
-        item(key = "review") {
-            // White: it waits for my hand, like every other action.
-            NoticeLink(
-                look = NoticeLook(Icons.Outlined.WarningAmber, AppColors.OnAccent, AppColors.Accent, AppColors.Accent, AppColors.OnAccent),
-                title = pluralStringResource(R.plurals.to_review, state.reviewCount, state.reviewCount),
-                onClick = nav::toReview,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
-    }
+private fun LazyListScope.notices(state: HomeUiState, context: Context) {
     if (state.reminderMissed) item(key = "reminder") { ReminderMissed(onClick = { openBatterySettings(context) }) }
 }
 

@@ -227,7 +227,7 @@ class CheckoutViewModel
         /** The summary is reached: only now are the scanned vouchers marked used. */
         private fun finish(session: CheckoutSession, all: List<Voucher>) {
             val now = now()
-            val marks = CheckoutRules.marksOnFinish(session, all)
+            val marks = CheckoutRules.marksOnFinish(session, all, now)
             showSummary(session, all)
             writes.trySend { store.apply(marks, now) }
             // Marked: nothing is left to resume.

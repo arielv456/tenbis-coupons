@@ -6,6 +6,7 @@ import tenbis.app.ui.text.Strings
 import tenbis.core.Voucher
 import tenbis.core.VoucherSource
 import tenbis.core.VoucherStatus
+import tenbis.core.returnedToActive
 import tenbis.core.status
 
 /** Everything the voucher screen shows. [voucher] is null while loading and when the id is unknown. */
@@ -17,7 +18,7 @@ data class VoucherDetailsUiState(
     val explanation: String? = null,
     /** Bought long before my other active vouchers and still unused: worth one look. */
     val forgotten: Boolean = false,
-    /** Set when the voucher waits for my decision ("for review"). */
+    /** Set when my used mark returned to active: why, and how to settle it. */
     val question: ReviewQuestion? = null,
     val actions: List<VoucherActionUi> = emptyList(),
     val timeline: List<TimelineStep> = emptyList(),
@@ -52,28 +53,34 @@ fun voucherDetailsState(
         voucher = voucher,
         status = status,
         nowMillis = nowMillis,
-        forgotten = forgotten && status == VoucherStatus.ACTIVE,
+        forgotten = forgotten && status == VoucherStatus.ACTIVE && !voucher.returnedToActive(nowMillis),
         note = note,
         noteDirty = note.trim() != voucher.note,
         undo = draft.undo,
-    ).withWords(text, voucher, status)
+    ).withWords(text, voucher, status, nowMillis)
 }
 
-private fun VoucherDetailsUiState.withWords(text: Strings, voucher: Voucher, status: VoucherStatus) =
-    copy(
+private fun VoucherDetailsUiState.withWords(
+    text: Strings,
+    voucher: Voucher,
+    status: VoucherStatus,
+    nowMillis: Long,
+): VoucherDetailsUiState {
+    val question = if (status == VoucherStatus.ACTIVE) returnedQuestion(text, voucher, nowMillis) else null
+    return copy(
         explanation = statusExplanation(text, status),
-        question = reviewQuestion(text, voucher, status),
-        actions = voucherActions(text, voucher, status),
-        timeline = timeline(text, voucher, status),
+        question = question,
+        actions = question?.let(::answers) ?: voucherActions(text, status),
+        timeline = timeline(text, voucher, status, returned = question != null),
     )
+}
 
 /** What I can do with a voucher in each state of its life. Every "used" mark has a way back. */
-fun voucherActions(text: Strings, voucher: Voucher, status: VoucherStatus): List<VoucherActionUi> =
+fun voucherActions(text: Strings, status: VoucherStatus): List<VoucherActionUi> =
     when (status) {
         VoucherStatus.ACTIVE -> listOf(markUsed(text, R.string.details_mark_used, primary = true))
         VoucherStatus.EXPIRED -> listOf(markUsed(text, R.string.details_used_it, primary = false))
         VoucherStatus.USED_PENDING -> listOf(backToActive(text))
-        VoucherStatus.REVIEW_UNCONFIRMED -> reviewQuestion(text, voucher, status)?.let(::answers).orEmpty()
         // 10bis says it was used: 10bis is the truth, so there is nothing to take back.
         VoucherStatus.USED_CONFIRMED, VoucherStatus.CANCELLED -> emptyList()
     }
@@ -95,22 +102,23 @@ private fun answers(question: ReviewQuestion) =
         VoucherActionUi(question.secondary.label, question.secondary.change, question.secondary.doneMessage, primary = false),
     )
 
-/** One sentence about the state. Review states are explained by their [ReviewQuestion] instead. */
+/** One sentence about the state. A mark that returned to active is explained by its [ReviewQuestion] instead. */
 fun statusExplanation(text: Strings, status: VoucherStatus): String? =
     when (status) {
-        VoucherStatus.ACTIVE, VoucherStatus.REVIEW_UNCONFIRMED -> null
+        VoucherStatus.ACTIVE -> null
         VoucherStatus.USED_PENDING -> text.get(R.string.details_explain_pending)
         VoucherStatus.USED_CONFIRMED -> text.get(R.string.details_explain_confirmed)
         VoucherStatus.EXPIRED -> text.get(R.string.details_explain_expired)
         VoucherStatus.CANCELLED -> text.get(R.string.details_explain_cancelled)
     }
 
-fun timeline(text: Strings, voucher: Voucher, status: VoucherStatus): List<TimelineStep> =
+fun timeline(text: Strings, voucher: Voucher, status: VoucherStatus, returned: Boolean = false): List<TimelineStep> =
     buildList {
         add(boughtStep(text, voucher))
         // Used according to 10bis alone: there is no mark of mine left to wait for.
         if (voucher.manualUsed || !voucher.tenbisUsed) add(markedStep(text, voucher))
-        add(if (voucher.tenbisUsed) tenbisUsedStep(text, voucher) else tenbisWaitingStep(text, voucher, status))
+        if (returned) add(TimelineStep(text.get(R.string.returned_step), text.get(R.string.returned_step_detail), done = true))
+        add(if (voucher.tenbisUsed) tenbisUsedStep(text, voucher) else tenbisWaitingStep(text, voucher, status, returned))
         if (status == VoucherStatus.EXPIRED) add(expiredStep(text, voucher))
         if (status == VoucherStatus.CANCELLED) {
             add(TimelineStep(text.get(R.string.details_cancelled_at_tenbis), text.get(R.string.details_order_gone), done = true))
@@ -149,8 +157,8 @@ private fun tenbisUsedStep(text: Strings, voucher: Voucher): TimelineStep {
     )
 }
 
-private fun tenbisWaitingStep(text: Strings, voucher: Voucher, status: VoucherStatus): TimelineStep {
-    val waiting = voucher.manualUsed && status != VoucherStatus.CANCELLED
+private fun tenbisWaitingStep(text: Strings, voucher: Voucher, status: VoucherStatus, returned: Boolean): TimelineStep {
+    val waiting = voucher.manualUsed && !returned && status != VoucherStatus.CANCELLED
     val detail = if (waiting) text.get(R.string.details_waiting_tenbis) else text.get(R.string.details_not_yet)
     return TimelineStep(text.get(R.string.details_confirmed_by_tenbis), detail, done = false)
 }
@@ -161,7 +169,7 @@ private fun Long?.dateOrUnknown(text: Strings): String = this?.let { Hebrew.date
 fun notUsableWords(text: Strings, status: VoucherStatus): String? =
     when (status) {
         VoucherStatus.ACTIVE -> null
-        VoucherStatus.USED_PENDING, VoucherStatus.USED_CONFIRMED, VoucherStatus.REVIEW_UNCONFIRMED -> text.get(R.string.details_used)
+        VoucherStatus.USED_PENDING, VoucherStatus.USED_CONFIRMED -> text.get(R.string.details_used)
         VoucherStatus.EXPIRED -> text.get(R.string.details_expired)
         VoucherStatus.CANCELLED -> text.get(R.string.details_cancelled)
     }

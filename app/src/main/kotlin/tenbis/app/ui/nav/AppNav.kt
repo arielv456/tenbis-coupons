@@ -39,7 +39,6 @@ import tenbis.app.ui.home.HomeScreen
 import tenbis.app.ui.onboarding.OnboardingFlow
 import tenbis.app.ui.onboarding.ReconnectScreen
 import tenbis.app.ui.purchase.PurchaseScreen
-import tenbis.app.ui.review.ReviewScreen
 import tenbis.app.ui.settings.SettingsScreen
 import tenbis.app.ui.theme.AppColors
 import tenbis.app.ui.theme.AppType
@@ -55,8 +54,6 @@ interface AppNavigator {
     fun toCheckout(startVoucherId: String? = null)
 
     fun toVoucher(orderId: String)
-
-    fun toReview()
 
     fun toHistory()
 
@@ -78,7 +75,6 @@ object Routes {
     const val SETTINGS = "settings"
     const val CHECKOUT = "checkout?voucher={voucher}"
     const val VOUCHER = "voucher/{id}"
-    const val REVIEW = "review"
     const val PURCHASE = "purchase"
     const val RECONNECT = "reconnect"
     const val MANUAL_ADD = "add"
@@ -105,8 +101,6 @@ private class Navigator(private val controller: NavHostController) : AppNavigato
         controller.navigate(if (startVoucherId == null) "checkout" else "checkout?voucher=$startVoucherId") { launchSingleTop = true }
 
     override fun toVoucher(orderId: String) = controller.navigate("voucher/$orderId")
-
-    override fun toReview() = controller.navigate(Routes.REVIEW) { launchSingleTop = true }
 
     override fun toPurchase() = controller.navigate(Routes.PURCHASE) { launchSingleTop = true }
 
@@ -154,7 +148,6 @@ private fun AppNavigator.open(target: String) {
     when (target) {
         OpenTarget.CHECKOUT -> toCheckout()
         OpenTarget.PURCHASE -> toPurchase()
-        OpenTarget.REVIEW -> toReview()
         OpenTarget.RECONNECT -> toReconnect()
         OpenTarget.SETTINGS -> toSettings()
     }
@@ -191,7 +184,6 @@ private fun NavGraphBuilder.screens(nav: AppNavigator) {
     composable(Routes.VOUCHER, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
         VoucherDetailsScreen(orderId = entry.arguments?.getString("id").orEmpty(), nav = nav)
     }
-    composable(Routes.REVIEW) { ReviewScreen(nav) }
     composable(Routes.PURCHASE) { PurchaseScreen(nav) }
     composable(Routes.RECONNECT) { ReconnectScreen(nav) }
     composable(Routes.MANUAL_ADD) { ManualAddScreen(nav) }

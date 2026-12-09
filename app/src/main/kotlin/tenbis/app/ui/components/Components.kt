@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.PriorityHigh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,14 +76,13 @@ fun StatusTag(status: VoucherStatus, modifier: Modifier = Modifier) {
         when (look.mark) {
             StatusMark.CHECK -> Icon(Icons.Rounded.Check, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
             StatusMark.PENDING -> Box(Modifier.size(14.dp).dashedBorder(color, 7.dp))
-            StatusMark.REVIEW -> Icon(Icons.Rounded.PriorityHigh, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
             StatusMark.NONE -> Unit
         }
         Text(stringResource(look.text), style = AppType.CaptionBold.copy(fontSize = AppType.Caption.fontSize), color = color)
     }
 }
 
-private enum class StatusMark { NONE, CHECK, PENDING, REVIEW }
+private enum class StatusMark { NONE, CHECK, PENDING }
 
 private data class StatusLook(val text: Int, val color: Color, val mark: StatusMark)
 
@@ -94,7 +92,6 @@ private fun statusLook(status: VoucherStatus): StatusLook =
         VoucherStatus.USED_PENDING -> StatusLook(R.string.summary_used_pending, AppColors.TextPrimary, StatusMark.PENDING)
         VoucherStatus.USED_CONFIRMED -> StatusLook(R.string.status_used_confirmed, AppColors.TextSecondary, StatusMark.CHECK)
         VoucherStatus.EXPIRED -> StatusLook(R.string.expiry_expired, AppColors.Expiry, StatusMark.NONE)
-        VoucherStatus.REVIEW_UNCONFIRMED -> StatusLook(R.string.review_title, AppColors.TextPrimary, StatusMark.REVIEW)
         VoucherStatus.CANCELLED -> StatusLook(R.string.details_cancelled, AppColors.TextSecondary, StatusMark.NONE)
     }
 

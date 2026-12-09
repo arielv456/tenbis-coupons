@@ -77,9 +77,9 @@ class CheckoutLogicTest {
             (1..5).forEach { session = session.record("$it", ScanResult.SCANNED) }
 
             assertEquals(5, session.nextIndex)
-            assertTrue(CheckoutRules.marksOnFinish(session, store.vouchers.first()).isEmpty())
+            assertTrue(CheckoutRules.marksOnFinish(session, store.vouchers.first(), now).isEmpty())
             assertTrue(CheckoutRules.usedOnFinish(session).isEmpty())
-            store.apply(CheckoutRules.marksOnFinish(session, store.vouchers.first()), now)
+            store.apply(CheckoutRules.marksOnFinish(session, store.vouchers.first(), now), now)
 
             assertTrue(store.statuses().values.all { it == VoucherStatus.ACTIVE })
             assertEquals(14, store.vouchers.first().usable(now).size)
@@ -93,7 +93,7 @@ class CheckoutLogicTest {
         var session = CheckoutRules.newSession(plan.picked, plan.purchaseAmount, now)
         (1..12).forEach { session = session.record("$it", if (it == 7) ScanResult.NOT_SCANNED else ScanResult.SCANNED) }
         assertTrue(session.isComplete)
-        store.apply(CheckoutRules.marksOnFinish(session, store.vouchers.first()), now)
+        store.apply(CheckoutRules.marksOnFinish(session, store.vouchers.first(), now), now)
         return session
     }
 
@@ -144,7 +144,7 @@ class CheckoutLogicTest {
         store.upsert(vouchers)
         var session = CheckoutRules.newSession(AmountPlanner.plan(vouchers, 95).picked, 95, now)
         session.voucherIds.forEach { session = session.record(it, ScanResult.SCANNED) }
-        store.apply(CheckoutRules.marksOnFinish(session, store.vouchers.first()), now)
+        store.apply(CheckoutRules.marksOnFinish(session, store.vouchers.first(), now), now)
         return session
     }
 
@@ -225,6 +225,13 @@ class CheckoutLogicTest {
         }
 
     @Test
+    fun `a voucher whose old mark returned to active is marked again when scanned`() {
+        val returned = voucher("1").markUsed(now - 30 * 24 * 60 * MINUTE)
+        val session = CheckoutSession(startedAt = now, voucherIds = listOf("1")).record("1", ScanResult.SCANNED)
+        assertEquals(listOf(Mark("1", used = true)), CheckoutRules.marksOnFinish(session, listOf(returned), now))
+    }
+
+    @Test
     fun `a not scanned voucher can be marked after all, and a voucher I already marked is not marked twice`() {
         val earlier = now - 30 * MINUTE
         val vouchers = listOf(voucher("1").markUsed(earlier), voucher("2"), voucher("3"))
@@ -233,7 +240,7 @@ class CheckoutLogicTest {
                 .record("1", ScanResult.SCANNED)
                 .record("2", ScanResult.SCANNED)
                 .record("3", ScanResult.NOT_SCANNED)
-        assertEquals(listOf(Mark("2", used = true)), CheckoutRules.marksOnFinish(session, vouchers))
+        assertEquals(listOf(Mark("2", used = true)), CheckoutRules.marksOnFinish(session, vouchers, now))
         assertEquals(setOf("1", "2"), CheckoutRules.usedOnFinish(session))
         assertEquals(listOf(Mark("3", used = true)), CheckoutRules.marksForChange(setOf("1", "2"), setOf("1", "2", "3")))
     }

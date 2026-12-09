@@ -28,7 +28,6 @@ object OpenTarget {
     const val EXTRA = "open"
     const val CHECKOUT = "checkout"
     const val PURCHASE = "purchase"
-    const val REVIEW = "review"
     const val RECONNECT = "reconnect"
     const val SETTINGS = "settings"
     const val HOME = "home"
@@ -43,8 +42,8 @@ data class BalanceReminder(
     val inAppBuying: Boolean,
 )
 
-/** New expiry and review news for the digest. */
-data class DigestCounts(val expiringLastDay: Int, val expiringThisWeek: Int, val toReview: Int) {
+/** New expiry news for the digest. */
+data class DigestCounts(val expiringLastDay: Int, val expiringThisWeek: Int) {
     val expiring: Int get() = expiringLastDay + expiringThisWeek
 }
 
@@ -132,15 +131,12 @@ object Notifications {
     fun showDigest(context: Context, digest: DigestCounts) {
         val lines = digestLines(context, digest)
         if (lines.isEmpty()) return
-        val expiring = digest.expiring > 0
-        val fallback = context.getString(if (expiring) R.string.digest_use_soon else R.string.digest_disagree)
         val builder =
-            base(context, CHANNEL_VOUCHERS, if (expiring) OpenTarget.CHECKOUT else OpenTarget.REVIEW)
+            base(context, CHANNEL_VOUCHERS, OpenTarget.CHECKOUT)
                 .setContentTitle(lines.first())
-                .setContentText(lines.drop(1).joinToString(", ").ifEmpty { fallback })
+                .setContentText(lines.drop(1).joinToString(", ").ifEmpty { context.getString(R.string.digest_use_soon) })
                 .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
-        if (expiring) builder.addAction(0, context.getString(R.string.widget_label), open(context, OpenTarget.CHECKOUT, 20))
-        if (digest.toReview > 0) builder.addAction(0, context.getString(R.string.notify_open), open(context, OpenTarget.REVIEW, 21))
+                .addAction(0, context.getString(R.string.widget_label), open(context, OpenTarget.CHECKOUT, 20))
         notify(context, ID_DIGEST, builder)
     }
 
@@ -149,7 +145,6 @@ object Notifications {
         return listOfNotNull(
             line(R.plurals.digest_last_day, digest.expiringLastDay),
             line(R.plurals.digest_this_week, digest.expiringThisWeek),
-            line(R.plurals.digest_review, digest.toReview),
         )
     }
 

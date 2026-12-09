@@ -11,6 +11,7 @@ import tenbis.core.chain
 import tenbis.core.grouped
 import tenbis.core.markActive
 import tenbis.core.markUsed
+import tenbis.core.returnedToActive
 import tenbis.core.withMarksOf
 
 // The decisions of the checkout flow, with no Android in them, so they can be tested on the JVM:
@@ -166,8 +167,8 @@ sealed interface CheckoutEntry {
 
 /**
  * Marking a voucher: used ("נסרק" confirmed in the summary) or back (undo). An undo with [restore]
- * puts my fields back exactly as they were before the checkout, so it also leaves an open review
- * question open; without it the voucher is simply made active.
+ * puts my fields back exactly as they were before the checkout, so a voucher that had returned to
+ * active returns again; without it the voucher is simply made active.
  */
 data class Mark(val orderId: String, val used: Boolean, val restore: Voucher? = null) {
     fun applyTo(voucher: Voucher, nowMillis: Long): Voucher =
@@ -208,11 +209,12 @@ object CheckoutRules {
 
     /**
      * What reaching the summary marks as used: the scanned vouchers, and nothing before the last
-     * barcode was answered. Leaving in the middle therefore marks nothing.
+     * barcode was answered. Leaving in the middle therefore marks nothing. A voucher whose old mark
+     * returned to active gets a new mark, so its three weeks start again.
      */
-    fun marksOnFinish(session: CheckoutSession, vouchers: List<Voucher>): List<Mark> {
+    fun marksOnFinish(session: CheckoutSession, vouchers: List<Voucher>, nowMillis: Long): List<Mark> {
         if (!session.isComplete) return emptyList()
-        val alreadyUsed = vouchers.filter { it.manualUsed }.mapTo(HashSet()) { it.orderId }
+        val alreadyUsed = vouchers.filter { it.manualUsed && !it.returnedToActive(nowMillis) }.mapTo(HashSet()) { it.orderId }
         return session.scannedIds.filter { it !in alreadyUsed }.map { Mark(it, used = true) }
     }
 
