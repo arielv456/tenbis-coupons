@@ -34,7 +34,7 @@ data class SyncOutcome(
  * Pulls vouchers from 10bis into the store. Pure logic over [TenbisRemote] and [AppStore], so it is
  * unit-tested without Android or the network.
  *
- * How (docs/10bis-api.md, "Sync"):
+ * How:
  *  1. `GetUserVouchers` per vendor = what 10bis considers unused. New ids get one detail call (barcode).
  *  2. A voucher I hold that 10bis has not reported as used, and that is missing from that list, gets
  *     a detail call: normally it comes back `used`, with date and branch.
@@ -209,7 +209,7 @@ class SyncEngine(
                     SyncRules.toRemote(result.value)?.let { changed[it.orderId] = SyncMerge.merge(existing[it.orderId], it, startedAt) }
                     Detail.READ
                 }
-                // The order is gone at 10bis: a voucher I hold is cancelled (UNVERIFIED: docs/10bis-api.md).
+                // The order is gone at 10bis: a voucher I hold is cancelled (UNVERIFIED: no real cancelled order seen yet).
                 is TenbisResult.NotFound -> Detail.MISSING
                 is TenbisResult.Rejected, is TenbisResult.Unexpected -> Detail.FAILED
                 else -> throw Stop(errorOf(result))

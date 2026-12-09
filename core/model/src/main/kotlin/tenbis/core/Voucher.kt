@@ -199,7 +199,7 @@ val Voucher.chain: Chain
         return Chain(key, name, vendor)
     }
 
-/** "רמי לוי - כלל ארצי" → "רמי לוי". UNVERIFIED for chains other than Shufersal: docs/10bis-api.md. */
+/** "רמי לוי - כלל ארצי" → "רמי לוי". UNVERIFIED for chains other than Shufersal. */
 fun shortChainName(name: String): String = name.substringBefore(" - ").trim()
 
 /** "שופרסל ₪15 × 14": vouchers of one chain and one value. */

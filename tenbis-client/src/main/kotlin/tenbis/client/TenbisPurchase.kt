@@ -15,7 +15,7 @@ import java.io.IOException
 /**
  * Buys one voucher through the 10bis cart API.
  *
- * **UNVERIFIED.** The call sequence comes from open-source clients (docs/10bis-api.md, "Purchase");
+ * **UNVERIFIED.** The call sequence comes from open-source 10bis clients;
  * it has never been run by this project, and the two-payment body (10bis card + credit card)
  * is a guess. The app keeps it switched off until a real purchase has been captured and compared.
  *

@@ -121,7 +121,7 @@ val checkFileLength by tasks.registering {
                 }.sorted()
         if (tooLong.isNotEmpty()) {
             throw GradleException(
-                "Kotlin files over the length limit. Split them by responsibility (see AGENTS.md §7):\n" +
+                "Kotlin files over the length limit. Split them by responsibility (one job per file):\n" +
                     tooLong.joinToString("\n") { "  $it" },
             )
         }

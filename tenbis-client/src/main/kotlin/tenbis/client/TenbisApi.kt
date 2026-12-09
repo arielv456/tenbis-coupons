@@ -149,7 +149,7 @@ class TenbisApi(private val client: TenbisClient) : TenbisRemote {
         }
 
     // Any parsing failure, whatever its type, means the answer changed shape: it must become
-    // Unexpected, never crash a screen (AGENTS.md §7).
+    // Unexpected, never crash a screen.
     @Suppress("TooGenericExceptionCaught")
     private inline fun <T> readSafely(what: String, raw: RawResponse, read: (RawResponse) -> TenbisResult<T>): TenbisResult<T> =
         try {

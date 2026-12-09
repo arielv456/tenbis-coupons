@@ -39,7 +39,7 @@ data class DeviceState(
     val reminderTouchedDay: String? = null,
     /** Order ids already announced in an expiry / review notification, as "id:kind". */
     val announced: Set<String> = emptySet(),
-    /** In-app buying stays off until the purchase call sequence has been verified (docs/10bis-api.md). */
+    /** In-app buying stays off until the purchase call sequence has been verified. */
     val purchaseApiEnabled: Boolean = false,
     val lastDailyBalance: Double? = null,
     val lastDailyLimit: Double? = null,

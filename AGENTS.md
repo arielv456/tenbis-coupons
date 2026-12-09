@@ -1,13 +1,14 @@
 # AGENTS.md: working rules for this repo
 
 Rules learned while building and reviewing this app. They apply to any coding agent. The product
-rules and the stack are in `CLAUDE.md`, and `docs/product-spec.md` decides how the app behaves.
+rules and the stack are in `CLAUDE.md`, and `README.md` describes how the app behaves (the maintainer's
+detailed spec, `docs/product-spec.md`, is git-ignored; if it exists in your checkout, it decides).
 This file covers how to work on the code without breaking things.
 
 ## 1. Devices: the phone holds the only copy of the data
 
 - There is no cloud backup (Firebase was dropped), so the user's phone holds the **only** copy of their vouchers and marks.
-  The phone is often connected to adb over wireless debugging (`adb-R5CX…`).
+  The phone is often connected to adb over wireless debugging.
 - **Never** run any of the following on the phone. They erase or replace the stored vouchers:
   - a demo launch (`--es demo …`)
   - `generateReleaseBaselineProfile`
@@ -246,10 +247,12 @@ Structure (the detekt Compose rules check most of it):
 
 ## 8. Docs and decisions
 
-- When behavior changes, update `docs/product-spec.md`. Provisional decisions go in its numbered list
-  at the end, with the date.
-- API assumptions that were not seen in a real response go in `docs/10bis-api.md`, marked UNVERIFIED.
-- Ask before changing behavior the spec describes.
+- `README.md` is the only public doc. When user-visible behavior changes, update its "How to use" section.
+- The maintainer's private notes in `docs/*.md` are git-ignored; never commit them. If they exist in your
+  checkout: behavior changes go in `docs/product-spec.md` (provisional decisions in its numbered list at the
+  end, with the date), and API assumptions not seen in a real response go in `docs/10bis-api.md`, marked
+  UNVERIFIED. Otherwise mark such assumptions UNVERIFIED in a code comment.
+- Ask before changing behavior the README or the spec describes.
 
 ## 9. Git
 

@@ -17,3 +17,6 @@ local.properties
 *.jks
 *.keystore
 keystore.properties
+
+# Private working notes (kept on disk, not published)
+docs/*.md

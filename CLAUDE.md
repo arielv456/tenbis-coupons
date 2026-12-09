@@ -3,12 +3,11 @@
 Personal Android app for viewing my active 10bis (תן ביס) supermarket vouchers and paying with them quickly at the store checkout. Single user (me). Open source under the MIT license (see `LICENSE`, `README.md`); not affiliated with 10bis.
 
 ## Read first
-1. `docs/product-spec.md` — product spec (Hebrew). **Source of truth for behavior.**
-2. `docs/technical-plan.md` — architecture, stack, data model, phases.
-3. `docs/10bis-api.md` — what we know about the private 10bis API (unverified!).
-4. `docs/design-system.md` — colors, type, spacing, components for the Compose theme.
-5. `docs/screenshots/` — the current app (demo data), for the README.
-6. `AGENTS.md` — working rules learned on this codebase (devices, sync, purchases, strings, Compose). **Follow them.**
+1. `README.md` — what the app does and how to use it. **The public description of behavior.**
+2. `AGENTS.md` — working rules learned on this codebase (devices, sync, purchases, strings, Compose). **Follow them.**
+3. The rules below ("Key product rules", "UI conventions").
+
+The maintainer also keeps detailed notes in `docs/*.md` (product spec in Hebrew, technical plan, 10bis API notes, design system). They are git-ignored and not in the public repo. If they exist in your checkout, read them too; `docs/product-spec.md` then decides behavior.
 
 ## Core purpose (do not drift)
 **Main goal: see which vouchers are active, and pay with them conveniently in the store.**
@@ -47,19 +46,10 @@ All 10bis traffic goes from the phone. The 10bis session (cookies) is stored **o
 - Bottom nav: שוברים · היסטוריה · הגדרות. Checkout is a full-screen flow.
 
 ## Current state (12.11.2026)
-All phases are built; see "Phases" in `docs/technical-plan.md` for what is verified and what is not, and the provisional decisions at the end of `docs/product-spec.md`. The first real login + sync from the app ran on my phone on 12.11.2026 (data is stored on the phone only; Firebase was dropped on 07.12.2026). Still open: seeing the nightly sync and the notifications fire, the purchase call sequence (off by default until one real purchase is captured), session refresh, Gmail import. Modules: `core/model`, `tenbis-client`, `app`. Build with `./gradlew :app:assembleDebug`. Format with `./gradlew spotlessApply`. `./gradlew check` runs the unit tests and every check (ktlint, detekt with the Compose rules, Android Lint, file length; see AGENTS.md §2). For the phone, install the release build (`./gradlew :app:assembleRelease`: R8 on, baseline profile in, signed with the debug key so it installs over the debug build and keeps the data). Judge speed only on release. Regenerate the baseline profile after big UI changes, on an emulator only (it loads demo vouchers, which erases the stored ones): `ANDROID_SERIAL=emulator-5554 ./gradlew :app:generateReleaseBaselineProfile`.
-
-## Where it started (Phase 0 — verify the API, before app code; read calls done)
-1. Run `Dvirus89/tenbisbarcodes` against my account; confirm login (email + OTP) works.
-2. Capture in browser DevTools: login, transactions report, voucher details, daily balance, buying a voucher.
-3. Answer open questions: does voucher detail include expiry date? on which days is there a budget? exact endpoints/fields.
-4. Save sanitized JSON responses as test fixtures in `tenbis-client/src/test/resources/fixtures/`.
-5. Update `docs/10bis-api.md` with verified facts.
-
-Then Phase 1 (MVP: login, sync, home list, checkout flow, mark used + undo, nightly sync). See phases in `docs/technical-plan.md`.
+All phases are built. The first real login + sync from the app ran on my phone on 12.11.2026 (data is stored on the phone only; Firebase was dropped on 07.12.2026). Still open: seeing the nightly sync and the notifications fire, the purchase call sequence (off by default until one real purchase is captured), session refresh, Gmail import. Modules: `core/model`, `tenbis-client`, `app`. Build with `./gradlew :app:assembleDebug`. Format with `./gradlew spotlessApply`. `./gradlew check` runs the unit tests and every check (ktlint, detekt with the Compose rules, Android Lint, file length; see AGENTS.md §2). For the phone, install the release build (`./gradlew :app:assembleRelease`: R8 on, baseline profile in, signed with the debug key so it installs over the debug build and keeps the data). Judge speed only on release. Regenerate the baseline profile after big UI changes, on an emulator only (it loads demo vouchers, which erases the stored ones): `ANDROID_SERIAL=emulator-5554 ./gradlew :app:generateReleaseBaselineProfile`.
 
 ## Working rules for Claude Code
-- Ask before changing product behavior described in the spec; update the spec when a decision changes.
+- Ask before changing product behavior described in the README or the spec; update them when a decision changes.
 - Never commit secrets: `google-services.json`, cookie files, real fixtures with personal data.
 - Keep every 10bis endpoint URL in `TenbisEndpoints`, never inline in the calls.
 - Prefer small, testable units; the `tenbis-client` module must have unit tests against fixtures.

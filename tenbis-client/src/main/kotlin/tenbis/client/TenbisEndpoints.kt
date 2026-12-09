@@ -5,7 +5,6 @@ package tenbis.client
  *
  * All URLs live here, never inline in the calls. 10bis renames endpoints without notice (the
  * request-code call gained a `_V2` in 2026); when it does, fix the value here and rebuild.
- * See docs/10bis-api.md for what each call does and how well it is verified.
  */
 data class TenbisEndpoints(
     val webBase: String = "https://www.10bis.co.il",

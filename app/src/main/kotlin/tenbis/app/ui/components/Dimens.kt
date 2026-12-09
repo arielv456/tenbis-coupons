@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.util.Locale
 
-/** Shared spacing from docs/design-system.md. */
+/** Shared spacing for every screen. */
 object Dimens {
     val ScreenPadding = 20.dp
     val CardRadius = 12.dp

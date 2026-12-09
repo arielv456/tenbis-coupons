@@ -18,7 +18,7 @@ import tenbis.app.R
 import tenbis.core.Vendor
 
 /**
- * Colour tokens from docs/design-system.md ("Stub"). Every colour has one job:
+ * Colour tokens ("Stub" design). Every colour has one job:
  * white = what you act on, [Money] yellow = money you can spend now (and the days it arrives),
  * [Expiry] red = expiry and broken session, [Live] green = on / working / done, ticket paper = which store.
  * The UI is dark only; the barcode card is always white.
@@ -99,7 +99,7 @@ val Rubik =
 
 val JetBrainsMono = FontFamily(Font(R.font.jetbrains_mono_medium, FontWeight.Medium))
 
-/** Type scale from docs/design-system.md. Sizes are sp, so they follow the system font scale. */
+/** Type scale. Sizes are sp, so they follow the system font scale. */
 object AppType {
     private fun style(size: Int, weight: FontWeight, lineHeight: Int = (size * 1.3).toInt(), spacing: Double = 0.0) =
         TextStyle(fontFamily = Rubik, fontSize = size.sp, fontWeight = weight, lineHeight = lineHeight.sp, letterSpacing = spacing.sp)

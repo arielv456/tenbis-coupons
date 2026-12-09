@@ -49,7 +49,7 @@ internal object SyncRules {
      * The voucher shops whose unused list a sync asks for: [VENDORS], plus the chain of every
      * voucher I hold from another chain, so its vouchers do not each need a detail call on every
      * sync. Chains of long-settled vouchers only are left out. UNVERIFIED that `GetUserVouchers`
-     * answers for chains other than Shufersal (docs/10bis-api.md).
+     * answers for chains other than Shufersal.
      */
     fun shopsToList(vouchers: Collection<Voucher>, nowMillis: Long): List<Pair<Long, Vendor>> {
         val known = VENDORS.map { it.first }.toSet()

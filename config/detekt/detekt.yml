@@ -1,7 +1,7 @@
 # detekt rules for this repo. Only the differences from detekt's default config live here
 # (buildUponDefaultConfig = true); the Compose rules come with their own defaults (io.nlopez compose-rules).
 # Findings that existed before detekt came in are listed in each module's detekt-baseline.xml.
-# Limits match AGENTS.md §7. The file length limit (300 lines) is the `checkFileLength` task in build.gradle.kts.
+# The file length limit (300 lines) is the `checkFileLength` task in build.gradle.kts.
 
 complexity:
   # A function, composables included, is at most 15 lines.
@@ -46,7 +46,7 @@ style:
   # Sizes in dp/sp and colours are design values, named where they repeat.
   MagicNumber:
     active: false
-  # Early returns keep functions flat (see AGENTS.md §7).
+  # Early returns keep functions flat.
   ReturnCount:
     active: false
   ForbiddenComment:
